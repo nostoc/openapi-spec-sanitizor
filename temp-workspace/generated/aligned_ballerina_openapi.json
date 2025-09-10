@@ -12894,7 +12894,25 @@
         "allOf" : [ {
           "$ref" : "#/components/schemas/Event"
         }, {
-          "$ref" : "#/components/schemas/DiscussionCreateAllOf2"
+          "type" : "object",
+          "properties" : {
+            "action" : {
+              "type" : "string",
+              "description" : "The action applied to the specified object",
+              "example" : "CREATE",
+              "enum" : [ "CREATE" ]
+            },
+            "additionalDetails" : {
+              "$ref" : "#/components/schemas/DiscussionCreateAdditionalDetails"
+            },
+            "objectType" : {
+              "type" : "string",
+              "description" : "The Smartsheet resource impacted by the event",
+              "example" : "DISCUSSION",
+              "enum" : [ "DISCUSSION" ]
+            }
+          },
+          "description" : "Triggered when a row-level, grid-level, or workspace-level comment is added\n"
         } ]
       },
       "AttachmentLoadAdditionalDetails" : {
@@ -14003,27 +14021,6 @@
             "example" : 9876543210987654
           }
         }
-      },
-      "DiscussionCreateAllOf2" : {
-        "type" : "object",
-        "properties" : {
-          "action" : {
-            "type" : "string",
-            "description" : "The action applied to the specified object",
-            "example" : "CREATE",
-            "enum" : [ "CREATE" ]
-          },
-          "additionalDetails" : {
-            "$ref" : "#/components/schemas/DiscussionCreateAdditionalDetails"
-          },
-          "objectType" : {
-            "type" : "string",
-            "description" : "The Smartsheet resource impacted by the event",
-            "example" : "DISCUSSION",
-            "enum" : [ "DISCUSSION" ]
-          }
-        },
-        "description" : "Triggered when a row-level, grid-level, or workspace-level comment is added\n"
       },
       "AccessLevel" : {
         "type" : "string",

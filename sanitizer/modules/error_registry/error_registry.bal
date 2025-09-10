@@ -158,7 +158,29 @@ public function applyBatchFixes(command_executor:CompilationError[] errors, stri
 
             ErrorPattern? pattern = getPatternById(patternId);
             if (pattern is ErrorPattern) {
-                FixResult|ErrorRegistryError fixResult = applyFix(pattern, targetSymbol, specFilePath);
+                string actualTargetSymbol = targetSymbol;
+                
+                // For redeclared symbol errors, we need to identify the conflicting schema name
+                if (pattern.patternId == "REDECLARED_SYMBOL") {
+                    // Derive types.bal path from specFilePath
+                    string typesFilePath = getTypesFilePathFromSpecPath(specFilePath);
+                    string|ErrorRegistryError schemaResult = identifyConflictingSchema(errors, typesFilePath);
+                    if (schemaResult is string) {
+                        actualTargetSymbol = schemaResult;
+                    } else {
+                        failedCount += 1;
+                        FixResult errorResult = {
+                            success: false,
+                            changesApplied: 0,
+                            fixDescription: "Failed to identify conflicting schema",
+                            errorMessage: schemaResult.message()
+                        };
+                        individualResults.push(errorResult);
+                        continue;
+                    }
+                }
+                
+                FixResult|ErrorRegistryError fixResult = applyFix(pattern, actualTargetSymbol, specFilePath);
                 if (fixResult is FixResult) {
                     individualResults.push(fixResult);
                     if (fixResult.success) {
@@ -193,12 +215,12 @@ public function applyBatchFixes(command_executor:CompilationError[] errors, stri
     };
 }
 
-# Remove conflicting property from OpenAPI spec
+# Fix redeclared symbol errors by inlining conflicting schema references
 #
-# + propertyName - Name of property to remove
+# + conflictingSchemaName - Name of schema causing conflicts (e.g., "DiscussionCreateAllOf2")
 # + specFilePath - Path to spec file
 # + return - FixResult with changes made
-function applyRemoveConflictingPropertyFix(string propertyName, string specFilePath) returns FixResult|ErrorRegistryError {
+function applyRemoveConflictingPropertyFix(string conflictingSchemaName, string specFilePath) returns FixResult|ErrorRegistryError {
     string|error specContent = io:fileReadString(specFilePath);
     if (specContent is error) {
         return error ErrorRegistryError("Failed to read spec file", specContent);
@@ -211,31 +233,43 @@ function applyRemoveConflictingPropertyFix(string propertyName, string specFileP
 
     int changesCount = 0;
 
-    // Remove the conflicting property from all schema objects
     if (specJson is map<json>) {
         json components = specJson["components"];
         if (components is map<json>) {
             json schemas = components["schemas"];
             if (schemas is map<json>) {
-                foreach string schemaName in schemas.keys() {
-                    json schema = schemas[schemaName];
-                    if (schema is map<json>) {
-                        json properties = schema["properties"];
-                        if (properties is map<json>) {
-                            if (properties.hasKey(propertyName)) {
-                                _ = properties.remove(propertyName);
-                                changesCount += 1;
-                                log:printInfo(string `Removed property '${propertyName}' from schema '${schemaName}'`);
-                            }
-                        }
-                    }
+                
+                // Step 1: Find and store the conflicting schema definition
+                json? conflictingSchemaDefinition = schemas[conflictingSchemaName];
+                if (conflictingSchemaDefinition is ()) {
+                    return {
+                        success: false,
+                        changesApplied: 0,
+                        fixDescription: string `Schema '${conflictingSchemaName}' not found in components/schemas`,
+                        errorMessage: string `Schema '${conflictingSchemaName}' not found`
+                    };
                 }
-
-                // Write back the modified spec
-                string modifiedSpec = specJson.toJsonString();
-                error? writeResult = io:fileWriteString(specFilePath, modifiedSpec);
-                if (writeResult is error) {
-                    return error ErrorRegistryError("Failed to write modified spec", writeResult);
+                
+                log:printInfo(string `Found conflicting schema definition: ${conflictingSchemaName}`);
+                
+                // Step 2: Find all $ref references to this schema and inline them
+                string schemaRef = string `#/components/schemas/${conflictingSchemaName}`;
+                changesCount += inlineSchemaReferences(schemas, schemaRef, conflictingSchemaDefinition);
+                
+                // Step 3: Remove the original schema definition to prevent future conflicts
+                if (schemas.hasKey(conflictingSchemaName)) {
+                    _ = schemas.remove(conflictingSchemaName);
+                    changesCount += 1;
+                    log:printInfo(string `Removed schema definition: ${conflictingSchemaName}`);
+                }
+                
+                // Step 4: Write back the modified spec
+                if (changesCount > 0) {
+                    string modifiedSpec = specJson.toJsonString();
+                    error? writeResult = io:fileWriteString(specFilePath, modifiedSpec);
+                    if (writeResult is error) {
+                        return error ErrorRegistryError("Failed to write modified spec", writeResult);
+                    }
                 }
             }
         }
@@ -244,7 +278,7 @@ function applyRemoveConflictingPropertyFix(string propertyName, string specFileP
     return {
         success: changesCount > 0,
         changesApplied: changesCount,
-        fixDescription: string `Removed conflicting property '${propertyName}' from ${changesCount} schemas`,
+        fixDescription: string `Inlined and removed conflicting schema '${conflictingSchemaName}' (${changesCount} changes)`,
         errorMessage: ()
     };
 }
@@ -304,17 +338,118 @@ function applyNormalizeTypeFix(string targetType, string specFilePath) returns F
 # + errorMessage - The error message to parse
 # + return - Extracted symbol name or empty string
 function extractTargetSymbol(string errorMessage) returns string {
-    // Extract symbol from patterns like "redeclared symbol 'token'"
+    // Extract the conflicting property name from error message
     if (errorMessage.includes("'") && errorMessage.includes("'")) {
         int? startQuote = errorMessage.indexOf("'");
         int? endQuote = errorMessage.indexOf("'", (startQuote ?: 0) + 1);
-
+        
         if (startQuote is int && endQuote is int) {
             return errorMessage.substring(startQuote + 1, endQuote);
         }
     }
-
     return "";
+}
+
+# Identify the conflicting schema name from compilation errors
+# This function analyzes the generated types.bal and maps errors to schema names
+#
+# + errors - Array of compilation errors with file/line information
+# + generatedTypesFile - Path to the generated types.bal file
+# + return - Schema name that's causing the conflicts
+function identifyConflictingSchema(command_executor:CompilationError[] errors, string generatedTypesFile) returns string|ErrorRegistryError {
+    // Read the types.bal file to analyze the error locations
+    string|error typesContent = io:fileReadString(generatedTypesFile);
+    if (typesContent is error) {
+        return error ErrorRegistryError("Failed to read types.bal file", typesContent);
+    }
+    
+    // For each error, find the record type name at that line
+    foreach command_executor:CompilationError err in errors {
+        string recordName = extractRecordNameFromLine(typesContent, err.line);
+        if (recordName != "") {
+            log:printInfo(string `Found record name '${recordName}' at line ${err.line} in types.bal`);
+            return recordName;
+        }
+    }
+    
+    return error ErrorRegistryError("Could not identify conflicting schema from compilation errors");
+}
+
+# Extract the record type name from a specific line in types.bal
+#
+# + content - Content of types.bal file
+# + lineNumber - Line number where error occurred
+# + return - Record type name or empty string if not found
+function extractRecordNameFromLine(string content, int lineNumber) returns string {
+    string[] lines = regex:split(content, "\\n");
+    
+    if (lineNumber <= 0 || lineNumber > lines.length()) {
+        return "";
+    }
+    
+    // Get the specific error line
+    string errorLine = lines[lineNumber - 1]; // Arrays are 0-indexed
+    log:printInfo(string `Error line ${lineNumber}: ${errorLine.trim()}`);
+    
+    // Check if the error line itself contains a schema reference like "*DiscussionCreateAllOf2;"
+    if (errorLine.includes("*") && errorLine.includes(";")) {
+        // Extract schema name from pattern like "*SchemaName;"
+        string trimmedLine = errorLine.trim();
+        if (trimmedLine.startsWith("*") && trimmedLine.endsWith(";")) {
+            string schemaName = trimmedLine.substring(1, trimmedLine.length() - 1); // Remove * and ;
+            log:printInfo(string `Found schema reference in error line: ${schemaName}`);
+            return schemaName;
+        }
+    }
+    
+    // Look backwards from the error line to find the record definition
+    int searchStart = lineNumber - 1;
+    foreach int i in 0 ..< searchStart {
+        int lineIndex = searchStart - i - 1; // Search backwards
+        if (lineIndex < 0) {
+            break;
+        }
+        
+        string line = lines[lineIndex];
+        
+        // Look for record type definition pattern like "public type RecordName record {|"
+        if (line.includes("public type") && line.includes("record {|")) {
+            // Extract record name from pattern "public type RecordName record {|"
+            string[] parts = regex:split(line.trim(), "\\s+");
+            foreach int j in 0 ..< parts.length() {
+                if (parts[j] == "type" && j + 1 < parts.length()) {
+                    string recordName = parts[j + 1];
+                    log:printInfo(string `Extracted record name: ${recordName} from line ${lineIndex + 1}: ${line.trim()}`);
+                    return recordName;
+                }
+            }
+        }
+    }
+    
+    return "";
+}
+
+# Derive types.bal file path from spec file path
+#
+# + specFilePath - Path to the flattened OpenAPI spec
+# + return - Path to the corresponding types.bal file
+function getTypesFilePathFromSpecPath(string specFilePath) returns string {
+    // For path like "/path/to/flattened_openapi.json"
+    // Return "/path/to/ballerina/types.bal"
+    string directoryPath = getDirectoryPathFromFilePath(specFilePath);
+    return directoryPath + "/ballerina/types.bal";
+}
+
+# Helper function to extract directory path from file path
+#
+# + filePath - Full file path
+# + return - Directory path
+function getDirectoryPathFromFilePath(string filePath) returns string {
+    int? lastSlashIndex = filePath.lastIndexOf("/");
+    if (lastSlashIndex is int) {
+        return filePath.substring(0, lastSlashIndex);
+    }
+    return "."; // Current directory
 }
 
 # Get error pattern by ID
@@ -356,4 +491,54 @@ public function getErrorPatternStats(command_executor:CompilationError[] errors)
     }
 
     return stats;
+}
+
+# Recursively find and inline schema references
+#
+# + schemasObject - The schemas object to search through
+# + targetRef - The reference to find and replace (e.g., "#/components/schemas/DiscussionCreateAllOf2")
+# + inlineContent - The schema definition to inline
+# + return - Number of references inlined
+function inlineSchemaReferences(map<json> schemasObject, string targetRef, json inlineContent) returns int {
+    int inlineCount = 0;
+    
+    // Search through all schemas for allOf compositions containing the target reference
+    foreach string schemaName in schemasObject.keys() {
+        json schema = schemasObject[schemaName];
+        if (schema is map<json>) {
+            // Check if this schema has allOf array
+            json allOfArray = schema["allOf"];
+            if (allOfArray is json[]) {
+                // Check each item in allOf for the target reference
+                foreach int i in 0 ..< allOfArray.length() {
+                    json allOfItem = allOfArray[i];
+                    if (allOfItem is map<json>) {
+                        json refValue = allOfItem["$ref"];
+                        if (refValue is string && refValue == targetRef) {
+                            // Found a reference to inline!
+                            json inlinedSchema = createInlinedSchema(inlineContent);
+                            allOfArray[i] = inlinedSchema;
+                            inlineCount += 1;
+                            log:printInfo(string `Inlined reference '${targetRef}' in schema '${schemaName}'`);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+    return inlineCount;
+}
+
+# Create an inlined schema by moving the complete schema definition
+#
+# + originalSchema - The original schema definition to inline
+# + return - The complete inlined schema (moved intact, not filtered)
+function createInlinedSchema(json originalSchema) returns json {
+    // Move the schema completely intact - no property filtering
+    // This is the correct approach: we inline the entire schema definition
+    // exactly as it was defined in components/schemas
+    
+    log:printInfo("Inlining complete schema definition (no properties removed)");
+    return originalSchema;
 }

@@ -77,6 +77,13 @@ final readonly & ErrorPattern[] ERROR_PATTERNS = [
         message: "incompatible types",
         description: "Type mismatch in property definitions",
         fixStrategy: "NORMALIZE_TYPE"
+    },
+    {
+        patternId: "UNDOCUMENTED_FIELD",
+        category: "DOCUMENTATION_WARNING",
+        message: "undocumented field",
+        description: "Field lacks documentation comments",
+        fixStrategy: "ADD_FIELD_DOCUMENTATION"
     }
 ];
 
@@ -118,6 +125,9 @@ public function applyFix(ErrorPattern pattern, string targetSymbol, string specF
         "NORMALIZE_TYPE" => {
             return applyNormalizeTypeFix(targetSymbol, specFilePath);
         }
+        "ADD_FIELD_DOCUMENTATION" => {
+            return applyAddFieldDocumentationFix(targetSymbol, specFilePath);
+        }
         _ => {
             return error ErrorRegistryError(string `Unknown fix strategy: ${pattern.fixStrategy}`);
         }
@@ -134,52 +144,51 @@ public function applyBatchFixes(command_executor:CompilationError[] errors, stri
     int fixedCount = 0;
     int failedCount = 0;
 
-    // Group errors by pattern and target symbol to avoid duplicate fixes
-    map<string[]> errorGroups = {};
+    // Group errors by actual conflicting schema to avoid duplicate fixes
+    map<command_executor:CompilationError> uniqueSchemas = {};
 
     foreach command_executor:CompilationError err in errors {
         ErrorPattern? pattern = matchErrorPattern(err);
         if (pattern is ErrorPattern) {
-            string targetSymbol = extractTargetSymbol(err.message);
-            string groupKey = pattern.patternId + ":" + targetSymbol;
-
-            string[] existingTargets = errorGroups[groupKey] ?: [];
-            existingTargets.push(targetSymbol);
-            errorGroups[groupKey] = existingTargets;
+            // For redeclared symbol errors, identify the actual conflicting schema based on line number
+            if (pattern.patternId == "REDECLARED_SYMBOL") {
+                string typesFilePath = getTypesFilePathFromSpecPath(specFilePath);
+                string|ErrorRegistryError schemaResult = identifyConflictingSchemaFromSingleError(err, typesFilePath);
+                if (schemaResult is string) {
+                    // Use the schema name as the key to avoid duplicates
+                    uniqueSchemas[schemaResult] = err;
+                } else {
+                    failedCount += 1;
+                    FixResult errorResult = {
+                        success: false,
+                        changesApplied: 0,
+                        fixDescription: string `Failed to identify conflicting schema for line ${err.line}`,
+                        errorMessage: schemaResult.message()
+                    };
+                    individualResults.push(errorResult);
+                }
+            } else {
+                // For other error types, use line number as key to ensure each error is processed
+                string errorKey = pattern.patternId + ":" + err.line.toString();
+                uniqueSchemas[errorKey] = err;
+            }
         }
     }
 
-    // Apply fixes for each unique pattern-symbol combination
-    foreach string groupKey in errorGroups.keys() {
-        string[] parts = regex:split(groupKey, ":");
-        if (parts.length() == 2) {
-            string patternId = parts[0];
-            string targetSymbol = parts[1];
-
-            ErrorPattern? pattern = getPatternById(patternId);
+    // Apply fixes for each unique schema
+    foreach string schemaName in uniqueSchemas.keys() {
+        command_executor:CompilationError? maybeErr = uniqueSchemas[schemaName];
+        if (maybeErr is command_executor:CompilationError) {
+            command_executor:CompilationError err = maybeErr;
+            ErrorPattern? pattern = matchErrorPattern(err);
             if (pattern is ErrorPattern) {
-                string actualTargetSymbol = targetSymbol;
-                
-                // For redeclared symbol errors, we need to identify the conflicting schema name
-                if (pattern.patternId == "REDECLARED_SYMBOL") {
-                    // Derive types.bal path from specFilePath
-                    string typesFilePath = getTypesFilePathFromSpecPath(specFilePath);
-                    string|ErrorRegistryError schemaResult = identifyConflictingSchema(errors, typesFilePath);
-                    if (schemaResult is string) {
-                        actualTargetSymbol = schemaResult;
-                    } else {
-                        failedCount += 1;
-                        FixResult errorResult = {
-                            success: false,
-                            changesApplied: 0,
-                            fixDescription: "Failed to identify conflicting schema",
-                            errorMessage: schemaResult.message()
-                        };
-                        individualResults.push(errorResult);
-                        continue;
-                    }
+                string actualTargetSymbol = schemaName;
+
+                // For non-redeclared symbol errors, extract target symbol from message
+                if (pattern.patternId != "REDECLARED_SYMBOL") {
+                    actualTargetSymbol = extractTargetSymbol(err.message);
                 }
-                
+
                 FixResult|ErrorRegistryError fixResult = applyFix(pattern, actualTargetSymbol, specFilePath);
                 if (fixResult is FixResult) {
                     individualResults.push(fixResult);
@@ -238,31 +247,29 @@ function applyRemoveConflictingPropertyFix(string conflictingSchemaName, string 
         if (components is map<json>) {
             json schemas = components["schemas"];
             if (schemas is map<json>) {
-                
+
                 // Step 1: Find and store the conflicting schema definition
                 json? conflictingSchemaDefinition = schemas[conflictingSchemaName];
                 if (conflictingSchemaDefinition is ()) {
-                    return {
-                        success: false,
-                        changesApplied: 0,
-                        fixDescription: string `Schema '${conflictingSchemaName}' not found in components/schemas`,
-                        errorMessage: string `Schema '${conflictingSchemaName}' not found`
-                    };
+                    // Schema doesn't exist in spec - this means it was removed during flattening
+                    // but references still exist in generated code. We need to remove orphaned references.
+                    log:printInfo(string `Schema '${conflictingSchemaName}' not found in spec - removing orphaned references`);
+                    return removeOrphanedSchemaReferences(conflictingSchemaName, specFilePath);
                 }
-                
+
                 log:printInfo(string `Found conflicting schema definition: ${conflictingSchemaName}`);
-                
+
                 // Step 2: Find all $ref references to this schema and inline them
                 string schemaRef = string `#/components/schemas/${conflictingSchemaName}`;
                 changesCount += inlineSchemaReferences(schemas, schemaRef, conflictingSchemaDefinition);
-                
+
                 // Step 3: Remove the original schema definition to prevent future conflicts
                 if (schemas.hasKey(conflictingSchemaName)) {
                     _ = schemas.remove(conflictingSchemaName);
                     changesCount += 1;
                     log:printInfo(string `Removed schema definition: ${conflictingSchemaName}`);
                 }
-                
+
                 // Step 4: Write back the modified spec
                 if (changesCount > 0) {
                     string modifiedSpec = specJson.toJsonString();
@@ -333,6 +340,38 @@ function applyNormalizeTypeFix(string targetType, string specFilePath) returns F
     };
 }
 
+# Add field documentation to fix undocumented field warnings
+#
+# + fieldName - Name of the undocumented field
+# + specFilePath - Path to spec file (used to derive types.bal path and extract descriptions)
+# + return - FixResult with changes made
+function applyAddFieldDocumentationFix(string fieldName, string specFilePath) returns FixResult|ErrorRegistryError {
+    log:printInfo(string `Adding documentation for field '${fieldName}'`);
+    
+    // Derive types.bal path from specFilePath
+    string typesFilePath = getTypesFilePathFromSpecPath(specFilePath);
+    
+    // Step 1: Try to extract description from OpenAPI spec
+    string description = "";
+    string|ErrorRegistryError specDescription = extractFieldDescriptionFromSpec(fieldName, specFilePath);
+    if (specDescription is string) {
+        description = specDescription;
+        log:printInfo(string `Found description in spec for field '${fieldName}': ${description}`);
+    } else {
+        // Step 2: Generate pattern-based description if not found in spec
+        description = generatePatternBasedDescription(fieldName);
+        log:printInfo(string `Generated pattern-based description for field '${fieldName}': ${description}`);
+    }
+    
+    // Step 3: Add documentation comment to types.bal
+    FixResult|ErrorRegistryError result = addDocumentationToField(fieldName, description, typesFilePath);
+    if (result is FixResult) {
+        return result;
+    } else {
+        return result;
+    }
+}
+
 # Extract target symbol from error message
 #
 # + errorMessage - The error message to parse
@@ -342,12 +381,35 @@ function extractTargetSymbol(string errorMessage) returns string {
     if (errorMessage.includes("'") && errorMessage.includes("'")) {
         int? startQuote = errorMessage.indexOf("'");
         int? endQuote = errorMessage.indexOf("'", (startQuote ?: 0) + 1);
-        
+
         if (startQuote is int && endQuote is int) {
             return errorMessage.substring(startQuote + 1, endQuote);
         }
     }
     return "";
+}
+
+# Identify the conflicting schema name from a single compilation error
+# This function analyzes the generated types.bal and maps the error to a schema name
+#
+# + err - A single compilation error with file/line information
+# + generatedTypesFile - Path to the generated types.bal file
+# + return - Schema name that's causing the conflict
+function identifyConflictingSchemaFromSingleError(command_executor:CompilationError err, string generatedTypesFile) returns string|ErrorRegistryError {
+    // Read the types.bal file to analyze the error location
+    string|error typesContent = io:fileReadString(generatedTypesFile);
+    if (typesContent is error) {
+        return error ErrorRegistryError("Failed to read types.bal file", typesContent);
+    }
+
+    // Find the record type name at the specific error line
+    string recordName = extractRecordNameFromLine(typesContent, err.line);
+    if (recordName != "") {
+        log:printInfo(string `Found record name '${recordName}' at line ${err.line} in types.bal`);
+        return recordName;
+    }
+
+    return error ErrorRegistryError(string `Could not identify conflicting schema from error at line ${err.line}`);
 }
 
 # Identify the conflicting schema name from compilation errors
@@ -362,7 +424,7 @@ function identifyConflictingSchema(command_executor:CompilationError[] errors, s
     if (typesContent is error) {
         return error ErrorRegistryError("Failed to read types.bal file", typesContent);
     }
-    
+
     // For each error, find the record type name at that line
     foreach command_executor:CompilationError err in errors {
         string recordName = extractRecordNameFromLine(typesContent, err.line);
@@ -371,7 +433,7 @@ function identifyConflictingSchema(command_executor:CompilationError[] errors, s
             return recordName;
         }
     }
-    
+
     return error ErrorRegistryError("Could not identify conflicting schema from compilation errors");
 }
 
@@ -382,15 +444,15 @@ function identifyConflictingSchema(command_executor:CompilationError[] errors, s
 # + return - Record type name or empty string if not found
 function extractRecordNameFromLine(string content, int lineNumber) returns string {
     string[] lines = regex:split(content, "\\n");
-    
+
     if (lineNumber <= 0 || lineNumber > lines.length()) {
         return "";
     }
-    
+
     // Get the specific error line
     string errorLine = lines[lineNumber - 1]; // Arrays are 0-indexed
     log:printInfo(string `Error line ${lineNumber}: ${errorLine.trim()}`);
-    
+
     // Check if the error line itself contains a schema reference like "*DiscussionCreateAllOf2;"
     if (errorLine.includes("*") && errorLine.includes(";")) {
         // Extract schema name from pattern like "*SchemaName;"
@@ -401,7 +463,7 @@ function extractRecordNameFromLine(string content, int lineNumber) returns strin
             return schemaName;
         }
     }
-    
+
     // Look backwards from the error line to find the record definition
     int searchStart = lineNumber - 1;
     foreach int i in 0 ..< searchStart {
@@ -409,9 +471,9 @@ function extractRecordNameFromLine(string content, int lineNumber) returns strin
         if (lineIndex < 0) {
             break;
         }
-        
+
         string line = lines[lineIndex];
-        
+
         // Look for record type definition pattern like "public type RecordName record {|"
         if (line.includes("public type") && line.includes("record {|")) {
             // Extract record name from pattern "public type RecordName record {|"
@@ -425,7 +487,7 @@ function extractRecordNameFromLine(string content, int lineNumber) returns strin
             }
         }
     }
-    
+
     return "";
 }
 
@@ -501,7 +563,7 @@ public function getErrorPatternStats(command_executor:CompilationError[] errors)
 # + return - Number of references inlined
 function inlineSchemaReferences(map<json> schemasObject, string targetRef, json inlineContent) returns int {
     int inlineCount = 0;
-    
+
     // Search through all schemas for allOf compositions containing the target reference
     foreach string schemaName in schemasObject.keys() {
         json schema = schemasObject[schemaName];
@@ -526,7 +588,7 @@ function inlineSchemaReferences(map<json> schemasObject, string targetRef, json 
             }
         }
     }
-    
+
     return inlineCount;
 }
 
@@ -538,7 +600,259 @@ function createInlinedSchema(json originalSchema) returns json {
     // Move the schema completely intact - no property filtering
     // This is the correct approach: we inline the entire schema definition
     // exactly as it was defined in components/schemas
-    
+
     log:printInfo("Inlining complete schema definition (no properties removed)");
     return originalSchema;
+}
+
+# Remove orphaned schema references from generated types.bal file
+#
+# + orphanedSchemaName - Name of schema that doesn't exist but is referenced
+# + specFilePath - Path to spec file (used to derive types.bal path)
+# + return - FixResult indicating success/failure and changes made
+function removeOrphanedSchemaReferences(string orphanedSchemaName, string specFilePath) returns FixResult|ErrorRegistryError {
+    // Derive types.bal path from specFilePath
+    string typesFilePath = getTypesFilePathFromSpecPath(specFilePath);
+
+    string|error typesContent = io:fileReadString(typesFilePath);
+    if (typesContent is error) {
+        return error ErrorRegistryError("Failed to read types.bal file", typesContent);
+    }
+
+    // Remove lines that reference the orphaned schema like "*AccountBulkUpdateAllOf2;"
+    string orphanedReference = string `*${orphanedSchemaName};`;
+    string[] lines = regex:split(typesContent, "\\n");
+    string[] filteredLines = [];
+    int removedCount = 0;
+
+    foreach string line in lines {
+        if (line.trim() == orphanedReference) {
+            log:printInfo(string `Removing orphaned reference line: ${line.trim()}`);
+            removedCount += 1;
+        } else {
+            filteredLines.push(line);
+        }
+    }
+
+    if (removedCount > 0) {
+        // Write back the modified types.bal
+        string modifiedContent = string:'join("\\n", ...filteredLines);
+        error? writeResult = io:fileWriteString(typesFilePath, modifiedContent);
+        if (writeResult is error) {
+            return error ErrorRegistryError("Failed to write modified types.bal", writeResult);
+        }
+
+        return {
+            success: true,
+            changesApplied: removedCount,
+            fixDescription: string `Removed ${removedCount} orphaned references to '${orphanedSchemaName}' from types.bal`,
+            errorMessage: ()
+        };
+    }
+
+    return {
+        success: false,
+        changesApplied: 0,
+        fixDescription: string `No orphaned references to '${orphanedSchemaName}' found in types.bal`,
+        errorMessage: "No orphaned references found to remove"
+    };
+}
+
+# Extract field description from OpenAPI spec
+#
+# + fieldName - Name of the field to find description for
+# + specFilePath - Path to the OpenAPI spec file
+# + return - Description string or ErrorRegistryError if not found
+function extractFieldDescriptionFromSpec(string fieldName, string specFilePath) returns string|ErrorRegistryError {
+    string|error specContent = io:fileReadString(specFilePath);
+    if (specContent is error) {
+        return error ErrorRegistryError("Failed to read spec file", specContent);
+    }
+
+    json|error specJson = specContent.fromJsonString();
+    if (specJson is error) {
+        return error ErrorRegistryError("Invalid JSON in spec file", specJson);
+    }
+
+    if (specJson is map<json>) {
+        json components = specJson["components"];
+        if (components is map<json>) {
+            json schemas = components["schemas"];
+            if (schemas is map<json>) {
+                // Search through all schemas for the field name and its description
+                foreach string schemaName in schemas.keys() {
+                    json schema = schemas[schemaName];
+                    if (schema is map<json>) {
+                        json properties = schema["properties"];
+                        if (properties is map<json>) {
+                            json fieldProperty = properties[fieldName];
+                            if (fieldProperty is map<json>) {
+                                json description = fieldProperty["description"];
+                                if (description is string) {
+                                    return description;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    return error ErrorRegistryError(string `No description found for field '${fieldName}' in OpenAPI spec`);
+}
+
+# Generate pattern-based description for common field names
+#
+# + fieldName - Name of the field to generate description for
+# + return - Generated description string
+function generatePatternBasedDescription(string fieldName) returns string {
+    string lowerFieldName = fieldName.toLowerAscii();
+    
+    // ID patterns
+    if (lowerFieldName == "id" || lowerFieldName.endsWith("id")) {
+        return string `Unique identifier for the ${fieldName.substring(0, fieldName.length() - 2)}`;
+    }
+    
+    // Name patterns  
+    if (lowerFieldName == "name" || lowerFieldName.endsWith("name")) {
+        return string `Name of the ${fieldName.substring(0, fieldName.length() - 4)}`;
+    }
+    
+    // Title patterns
+    if (lowerFieldName == "title" || lowerFieldName.endsWith("title")) {
+        return string `Title of the ${fieldName.substring(0, fieldName.length() - 5)}`;
+    }
+    
+    // Created/Updated timestamp patterns
+    if (lowerFieldName.startsWith("created") || lowerFieldName.startsWith("updated")) {
+        return string `Timestamp when the item was ${lowerFieldName.startsWith("created") ? "created" : "updated"}`;
+    }
+    
+    // Boolean flag patterns
+    if (lowerFieldName.startsWith("is") || lowerFieldName.startsWith("has") || lowerFieldName.startsWith("can")) {
+        return string `Boolean flag indicating ${fieldName}`;
+    }
+    
+    // Count/Number patterns
+    if (lowerFieldName.endsWith("count") || lowerFieldName.endsWith("total")) {
+        return string `Number of ${fieldName.substring(0, fieldName.length() - 5)}`;
+    }
+    
+    // URL/Link patterns
+    if (lowerFieldName.endsWith("url") || lowerFieldName.endsWith("link")) {
+        return string `URL link for ${fieldName.substring(0, fieldName.length() - 3)}`;
+    }
+    
+    // Status patterns
+    if (lowerFieldName.endsWith("status") || lowerFieldName.endsWith("state")) {
+        return string `Current status or state of the ${fieldName.substring(0, fieldName.length() - 6)}`;
+    }
+    
+    // Type patterns
+    if (lowerFieldName.endsWith("type")) {
+        return string `Type of ${fieldName.substring(0, fieldName.length() - 4)}`;
+    }
+    
+    // Common business field patterns
+    match lowerFieldName {
+        "email" => { return "Email address"; }
+        "phone" => { return "Phone number"; }
+        "address" => { return "Physical address"; }
+        "description" => { return "Description of the item"; }
+        "version" => { return "Version number"; }
+        "size" => { return "Size of the item"; }
+        "length" => { return "Length of the item"; }
+        "width" => { return "Width of the item"; }
+        "height" => { return "Height of the item"; }
+        "color" => { return "Color of the item"; }
+        "tags" => { return "Tags associated with the item"; }
+        "categories" => { return "Categories for the item"; }
+        "reports" => { return "List of reports"; }
+        "sheets" => { return "List of sheets"; }
+        "folders" => { return "List of folders"; }
+        "sights" => { return "List of dashboards/sights"; }
+        "workingdays" => { return "Working days configuration"; }
+        _ => {
+            // Generic fallback
+            return string `The ${fieldName} property`;
+        }
+    }
+}
+
+# Add documentation comment to a field in types.bal file
+#
+# + fieldName - Name of the field to document
+# + description - Description to add as comment
+# + typesFilePath - Path to the types.bal file
+# + return - FixResult indicating success/failure and changes made
+function addDocumentationToField(string fieldName, string description, string typesFilePath) returns FixResult|ErrorRegistryError {
+    string|error typesContent = io:fileReadString(typesFilePath);
+    if (typesContent is error) {
+        return error ErrorRegistryError("Failed to read types.bal file", typesContent);
+    }
+
+    string[] lines = regex:split(typesContent, "\\n");
+    string[] modifiedLines = [];
+    int changesCount = 0;
+    
+    foreach int i in 0 ..< lines.length() {
+        string line = lines[i];
+        
+        // Look for field declarations like "    string fieldName?;"
+        if (line.includes(fieldName) && (line.includes("?;") || line.includes(";")) && !line.trim().startsWith("#")) {
+            // Check if this line already has documentation (previous line starts with #)
+            boolean hasDocumentation = false;
+            if (i > 0) {
+                string previousLine = lines[i - 1].trim();
+                if (previousLine.startsWith("#")) {
+                    hasDocumentation = true;
+                }
+            }
+            
+            if (!hasDocumentation) {
+                // Extract indentation from the field line
+                string indentation = "";
+                foreach int j in 0 ..< line.length() {
+                    string char = line.substring(j, j + 1);
+                    if (char == " " || char == "\t") {
+                        indentation += char;
+                    } else {
+                        break;
+                    }
+                }
+                
+                // Add documentation comment with same indentation
+                string docComment = indentation + "# " + description;
+                modifiedLines.push(docComment);
+                changesCount += 1;
+                log:printInfo(string `Added documentation for field '${fieldName}': ${description}`);
+            }
+        }
+        
+        modifiedLines.push(line);
+    }
+    
+    if (changesCount > 0) {
+        // Write back the modified content
+        string modifiedContent = string:'join("\\n", ...modifiedLines);
+        error? writeResult = io:fileWriteString(typesFilePath, modifiedContent);
+        if (writeResult is error) {
+            return error ErrorRegistryError("Failed to write modified types.bal", writeResult);
+        }
+        
+        return {
+            success: true,
+            changesApplied: changesCount,
+            fixDescription: string `Added documentation for field '${fieldName}': ${description}`,
+            errorMessage: ()
+        };
+    }
+    
+    return {
+        success: false,
+        changesApplied: 0,
+        fixDescription: string `Field '${fieldName}' not found or already documented`,
+        errorMessage: "Field not found or already has documentation"
+    };
 }

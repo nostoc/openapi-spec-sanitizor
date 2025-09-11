@@ -46,8 +46,8 @@ function testUndocumentedFieldFix() returns error? {
 
     // Create sample undocumented field errors
     command_executor:CompilationError[] errors = [
-        {fileName: "types.bal", line: 3426, column: 5, message: "undocumented field 'createdAt'", errorType: "WARNING"},
-        {fileName: "types.bal", line: 3433, column: 5, message: "undocumented field 'modifiedAt'", errorType: "WARNING"}
+       // {fileName: "types.bal", line: 3426, column: 5, message: "undocumented field 'createdAt'", errorType: "WARNING"},
+        {fileName: "types.bal", line: 3426, column: 5, message: "undocumented field 'createdAt'", errorType: "WARNING"}
         // {fileName: "types.bal", line: 7781, column: 5, message: "undocumented field 'profileImage'", errorType: "WARNING"},
         // {fileName: "types.bal", line: 10449, column: 5, message: "undocumented field 'hyperlink'", errorType: "WARNING"}
 

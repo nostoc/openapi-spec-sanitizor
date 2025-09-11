@@ -24292,7 +24292,8 @@
             "readOnly": true
           }
         },
-        "readOnly": true
+        "readOnly": true,
+        "description": "The WebhookStats property"
       },
       "DashboardRemoveShareMemberAdditionalDetails": {
         "required": [
@@ -26309,7 +26310,8 @@
           {
             "$ref": "#/components/schemas/TimestampNumber"
           }
-        ]
+        ],
+        "description": "The Timestamp property"
       },
       "InlineResponse20063AllOf2": {
         "type": "object",
@@ -26820,7 +26822,8 @@
                   {
                     "$ref": "#/components/schemas/Timestamp"
                   }
-                ]
+                ],
+                "description": "The date and time for when this request was originally created. Read-only"
               },
               "disabledDetails": {
                 "type": "string",
@@ -26841,7 +26844,8 @@
                   {
                     "$ref": "#/components/schemas/Timestamp"
                   }
-                ]
+                ],
+                "description": "The date and time for when the last change was made to this request. Read-only"
               },
               "scope": {
                 "type": "string",

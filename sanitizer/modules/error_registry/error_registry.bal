@@ -184,10 +184,10 @@ public function applyBatchFixes(command_executor:CompilationError[] errors, stri
             if (pattern is ErrorPattern) {
                 string actualTargetSymbol = schemaName;
 
-                // For undocumented field errors, use the identified schema name (already extracted as schemaName)
+                // For undocumented field errors, use the field name from message (not the type schema)
                 // For other non-redeclared symbol errors, extract target symbol from message
                 if (pattern.patternId == "UNDOCUMENTED_FIELD") {
-                    actualTargetSymbol = schemaName; // Use the field type we identified (e.g., WebhookStats)
+                    actualTargetSymbol = extractTargetSymbol(err.message); // Use field name (e.g., createdAt, modifiedAt)
                 } else if (pattern.patternId != "REDECLARED_SYMBOL") {
                     actualTargetSymbol = extractTargetSymbol(err.message);
                 }
@@ -1013,8 +1013,13 @@ function addDescriptionToAlignedSpecField(string fieldName, string description, 
                 foreach string schemaName in schemas.keys() {
                     json schema = schemas[schemaName];
                     if (schema is map<json>) {
+                        // Search in direct properties
                         json properties = schema["properties"];
                         if (properties is map<json>) {
+                            // Check if this schema has the field we're looking for
+                            if (properties.hasKey(fieldName)) {
+                                log:printInfo(string `Found field '${fieldName}' in schema '${schemaName}' direct properties`);
+                            }
                             json fieldProperty = properties[fieldName];
                             if (fieldProperty is map<json>) {
                                 // Check if field has $ref - need to transform structure for Ballerina
@@ -1027,11 +1032,65 @@ function addDescriptionToAlignedSpecField(string fieldName, string description, 
                                     fieldProperty["allOf"] = [{"$ref": refValue}];
                                     changesCount += 1;
                                     log:printInfo(string `Transformed $ref structure and added description to field '${fieldName}' in schema '${schemaName}': ${description}`);
-                                } else {
+                                } else if (fieldProperty.hasKey("allOf") && !fieldProperty.hasKey("description")) {
+                                    // Field already has allOf structure but missing description - just add description
+                                    fieldProperty["description"] = description;
+                                    changesCount += 1;
+                                    log:printInfo(string `Added description to existing allOf field '${fieldName}' in schema '${schemaName}': ${description}`);
+                                } else if (!fieldProperty.hasKey("description")) {
                                     // Simple field property - just add description
                                     fieldProperty["description"] = description;
                                     changesCount += 1;
                                     log:printInfo(string `Added description to field '${fieldName}' in schema '${schemaName}': ${description}`);
+                                }
+                            } else if (fieldProperty is string && fieldProperty.startsWith("#/components/schemas/")) {
+                                // Handle direct string $ref like "createdAt": "#/components/schemas/Timestamp"
+                                string refValue = fieldProperty;
+                                // Transform to allOf structure
+                                properties[fieldName] = {
+                                    "description": description,
+                                    "allOf": [{"$ref": refValue}]
+                                };
+                                changesCount += 1;
+                                log:printInfo(string `Transformed direct $ref and added description to field '${fieldName}' in schema '${schemaName}': ${description}`);
+                            }
+                        }
+                        
+                        // Search in allOf structures for nested properties
+                        json allOfArray = schema["allOf"];
+                        if (allOfArray is json[]) {
+                            foreach json allOfItem in allOfArray {
+                                if (allOfItem is map<json>) {
+                                    json nestedProperties = allOfItem["properties"];
+                                    if (nestedProperties is map<json>) {
+                                        if (nestedProperties.hasKey(fieldName)) {
+                                            log:printInfo(string `Found field '${fieldName}' in schema '${schemaName}' allOf properties`);
+                                        }
+                                        json nestedFieldProperty = nestedProperties[fieldName];
+                                        if (nestedFieldProperty is map<json>) {
+                                            // Check if field has $ref - need to transform structure for Ballerina
+                                            if (nestedFieldProperty.hasKey("$ref")) {
+                                                json refValue = nestedFieldProperty["$ref"];
+                                                // Transform: {"$ref": "...", "description": "..."} 
+                                                // to: {"description": "...", "allOf": [{"$ref": "..."}]}
+                                                nestedFieldProperty.removeAll();
+                                                nestedFieldProperty["description"] = description;
+                                                nestedFieldProperty["allOf"] = [{"$ref": refValue}];
+                                                changesCount += 1;
+                                                log:printInfo(string `Transformed $ref structure and added description to field '${fieldName}' in allOf schema '${schemaName}': ${description}`);
+                                            } else if (nestedFieldProperty.hasKey("allOf") && !nestedFieldProperty.hasKey("description")) {
+                                                // Field already has allOf structure but missing description - just add description
+                                                nestedFieldProperty["description"] = description;
+                                                changesCount += 1;
+                                                log:printInfo(string `Added description to existing allOf field '${fieldName}' in allOf schema '${schemaName}': ${description}`);
+                                            } else if (!nestedFieldProperty.hasKey("description")) {
+                                                // Simple field property - just add description
+                                                nestedFieldProperty["description"] = description;
+                                                changesCount += 1;
+                                                log:printInfo(string `Added description to field '${fieldName}' in allOf schema '${schemaName}': ${description}`);
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }

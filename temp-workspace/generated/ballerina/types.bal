@@ -37,23 +37,23 @@ public type ReactivateUserHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -65,23 +65,23 @@ public type RowsSortHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -102,23 +102,23 @@ public type DeleteWebhookHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -130,30 +130,30 @@ public type DeleteAlternateEmailHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
 };
 
 # **Deprecated** Indicates whether the left nav toolbar is displayed. The default, or **true**, is to display the toolbar. If **false**, hides the toolbar
-# 
+#
 # # Deprecated
 @deprecated
 public type ReadOnlyFullShowToolbar boolean;
@@ -229,10 +229,10 @@ public type SightPublish record {
     # If true, a rich version of the dashboard is published with the ability to use shortcuts and widget interactions
     boolean readOnlyFullEnabled;
     # Indicates who can access the 'Read-Only Full' view of the published dashboard. Only returned in the response if **readOnlyFullEnabled = true**.
-    #   * **ALL** - available to anyone who has the link.
-    #   * **ORG** - available only to members of the dashboard owner's Smartsheet organization account.
-    #   * **SHARED** - available only to users shared to the item.
-    # 
+    # * **ALL** - available to anyone who has the link.
+    # * **ORG** - available only to members of the dashboard owner's Smartsheet organization account.
+    # * **SHARED** - available only to users shared to the item.
+    #
     # ---
     # If **readOnlyFullEnabled** is set to true in the request, but **readOnlyFullAccessibleBy** is not specified, the value of **readOnlyFullAccessibleBy** defaults to the organization-level 'Dashboard Publishing' setting (if the dashboard owner belongs to an organization account) or to **ALL** (if the dashboard owner does not belong to an organization account)
     "ALL"|"ORG" readOnlyFullAccessibleBy?;
@@ -247,23 +247,23 @@ public type UpdaterequestsCreateHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -282,23 +282,23 @@ public type AutomationruleUpdateHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -336,7 +336,7 @@ public type FilteredEventsRequest record {
     # Default is false, which means ISO-8601 format
     boolean numericDates = false;
     # The latest time up to which events are included in the response. Events after this time are excluded. The `to` field requires using the `since` body field (above). This field is intended for use when backfilling data at client startup or recovery--don't use it for fine-grained date-based queries. Therefore, resolution is limited to the nearest hour. The value is interpreted as ISO-8601 format, unless `numericDates` is specified (see details about `numericDates` below).
-    # 
+    #
     # If `to` is a future time, the current time is used. If `to` equals the `since` time, an empty data value is returned. If `to` is before the `since` time, an error is returned
     string to?;
     # Maximum number of events to return as response to this call.
@@ -345,7 +345,7 @@ public type FilteredEventsRequest record {
     @constraint:Int {minValue: 1, maxValue: 10000}
     int maxCount = 1000;
     # The earliest time from which events are included in the response. Events before this time are excluded. This field is intended for use when backfilling data at client startup or recovery--don't use it for fine-grained date-based queries. Therefore, resolution is limited to the nearest hour. The value is interpreted as ISO-8601 format, unless `numericDates` is specified (see details about `numericDates` below).
-    # 
+    #
     # You must pass in a value for either `since` or `streamPosition` and never both
     string since?;
 };
@@ -353,7 +353,7 @@ public type FilteredEventsRequest record {
 # Represents the Queries record for the operation: get-asset-share
 public type GetAssetShareQueries record {
     # The id of the asset. Used in combination with assetType to determine the asset.
-    # 
+    #
     # Depending on the asset, this may be a numeric or string value
     string assetId;
     # The type of the asset. Used in combination with assetId to determine the asset
@@ -371,23 +371,23 @@ public type AttachmentsListOnSheetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -417,23 +417,23 @@ public type ShareReportGetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -445,23 +445,23 @@ public type GetSheetPublishHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -496,23 +496,23 @@ public type ProofsCreateHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -542,6 +542,7 @@ public type ReportPurge record {
 };
 
 public type InlineResponse2003AllOf2 record {
+    # The result property
     Favorite|Favorite[] result?;
 };
 
@@ -575,8 +576,13 @@ public type GroupRename record {
 };
 
 public type PaginatedChildrenListItem record {
+    # The date and time for when this request was originally created. Read-only
     Timestamp2 createdAt;
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel;
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp2 modifiedAt;
     # Resource name
     string name;
@@ -614,10 +620,10 @@ public type SheetPublish record {
     # Indicates which view the user has set for a read-write, default view of the published sheet. Must be one of the listed enum values
     "CALENDAR"|"CARD"|"GRID" readWriteDefaultView?;
     # Indicates who can access the 'Read-Only Full' view of the published sheet:
-    #   * ALL - available to anyone who has the link.
-    #   * ORG - available only to members of the sheet owner's Smartsheet organization account.
-    #   * SHARED - available only to users shared to the item.
-    # 
+    # * ALL - available to anyone who has the link.
+    # * ORG - available only to members of the sheet owner's Smartsheet organization account.
+    # * SHARED - available only to users shared to the item.
+    #
     # Only returned in the response if **readOnlyFullEnabled = true**
     "ALL"|"ORG"|"SHARED" readOnlyFullAccessibleBy?;
     # If **true**,a rich version of the sheet is published with the ability to edit cells and manage attachments and discussions
@@ -627,7 +633,7 @@ public type SheetPublish record {
     # Indicates which view the user has set for a read-only, default view of the published sheet. Must be one of the listed enum values
     "CALENDAR"|"CARD"|"GRID" readOnlyFullDefaultView?;
     # **Deprecated** Indicates whether the left nav toolbar is displayed. The default, or **true**, is to display the toolbar. If **false**, hides the toolbar
-    # 
+    #
     # # Deprecated
     @deprecated
     boolean readWriteShowToolbar?;
@@ -646,15 +652,15 @@ public type SheetPublish record {
     # If **true**, a lightweight version of the sheet is published without row attachments and discussions
     boolean readOnlyLiteEnabled?;
     # **Deprecated** Indicates whether the left nav toolbar is displayed. The default, or **true**, is to display the toolbar. If **false**, hides the toolbar
-    # 
+    #
     # # Deprecated
     @deprecated
     boolean readOnlyFullShowToolbar?;
     # Indicates who can access the 'Edit by Anyone' view of the published sheet:
-    #   * ALL - available to anyone who has the link.
-    #   * ORG - available only to members of the sheet owner's Smartsheet organization account.
-    #   * SHARED - available only to users shared to the item.
-    # 
+    # * ALL - available to anyone who has the link.
+    # * ORG - available only to members of the sheet owner's Smartsheet organization account.
+    # * SHARED - available only to users shared to the item.
+    #
     # Only returned in the response if **readWriteEnabled = true**
     "ALL"|"ORG"|"SHARED" readWriteAccessibleBy?;
 };
@@ -701,7 +707,7 @@ public type FormDelete record {
 };
 
 # Updates User for the following attributes:
-# 
+#
 # * **admin** (required).
 # * **licensedSheetCreator** (required).
 # * **firstName** (optional).
@@ -731,23 +737,23 @@ public type IsFavoriteHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -784,6 +790,7 @@ public type Email record {
 public type ProjectSettings record {
     # Non-working days for a project sheet
     string[] nonWorkingDays?;
+    # Working days configuration
     ("MONDAY"|"TUESDAY"|"WEDNESDAY"|"THURSDAY"|"FRIDAY"|"SATURDAY"|"SUNDAY")[] workingDays?;
     # Length of a workday for a project sheet
     @constraint:Number {minValue: 1, maxValue: 24}
@@ -826,8 +833,8 @@ public type GetSightQueries record {
     # Allows COMMENTER access for inputs and return values. For backwards-compatibility, VIEWER is the default. For example, to see whether a user has COMMENTER access for a sheet, use accessApiLevel=1
     decimal accessApiLevel = 0;
     # A comma-separated list of optional elements to include in the response:
-    #   * **objectValue** - when used in combination with a **level** query parameter, includes the email addresses for multi-contact data.
-    #   * **source** - the Source object for any Sight that was created from another Sight, if any
+    # * **objectValue** - when used in combination with a **level** query parameter, includes the email addresses for multi-contact data.
+    # * **source** - the Source object for any Sight that was created from another Sight, if any
     "objectValue"|"source" include?;
     # Specifies whether new functionality, such as multi-contact data is returned in a backwards-compatible, text format (**level=0**, default), multi-contact data (**level=2**), multi-picklist data (**level=3**), or Metric widget with sheet summary (**level=4**)
     int level = 0;
@@ -862,23 +869,23 @@ public type GetSheetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -887,6 +894,9 @@ public type GetSheetHeaders record {
     string accept?;
 };
 
+# Indicates the access level granted to the group or user. 
+#
+# Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
 public type AccessLevel "ADMIN"|"COMMENTER"|"EDITOR"|"EDITOR_SHARE"|"OWNER"|"VIEWER";
 
 # Represents the Headers record for the operation: get-sight-publish-status
@@ -895,23 +905,23 @@ public type GetSightPublishStatusHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -939,23 +949,23 @@ public type CommentsCreateHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -967,8 +977,8 @@ public type CommentsCreateHeaders record {
 # Represents the Queries record for the operation: get-workspace-children
 public type GetWorkspaceChildrenQueries record {
     # A comma-separated list of optional elements to include in the response:
-    #   * **source** - adds the Source object indicating which object this resource was created from, if any
-    #   * **ownerInfo** Returns the user with owner permissions, or the user with admin permissions if there is no owner assigned. If no owner or admins are assigned, the Plan Asset Admin is returned. If no Plan Asset Admin is assigned, the System Admin is returned
+    # * **source** - adds the Source object indicating which object this resource was created from, if any
+    # * **ownerInfo** Returns the user with owner permissions, or the user with admin permissions if there is no owner assigned. If no owner or admins are assigned, the Plan Asset Admin is returned. If no Plan Asset Admin is assigned, the System Admin is returned
     "source"|"ownerInfo" include?;
     # Allows COMMENTER access for inputs and return values. For backwards-compatibility, VIEWER is the default. For example, to see whether a user has COMMENTER access for a sheet, use accessApiLevel=1
     decimal accessApiLevel = 0;
@@ -999,30 +1009,30 @@ public type ProofsDeleteVersionHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
 };
 
 # **Deprecated** Indicates whether the left nav toolbar is displayed. The default, or **true**, is to display the toolbar. If **false**, hides the toolbar
-# 
+#
 # # Deprecated
 @deprecated
 public type ReadWriteShowToolbar boolean;
@@ -1033,23 +1043,23 @@ public type AddFavoriteHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -1067,23 +1077,23 @@ public type GetCurrentUserHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -1095,23 +1105,23 @@ public type AttachmentsVersionsDeleteHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -1131,20 +1141,20 @@ public type TimestampWriteable TimestampDateTime|TimestampNumber;
 # Object that describes how the the System Column type of "AUTO_NUMBER" is auto-generated
 public type AutoNumberFormat record {
     # The prefix. Can include the date tokens:
-    #   * {DD}
-    #   * {MM}
-    #   * {YY}
-    #   * {YYYY}
+    # * {DD}
+    # * {MM}
+    # * {YY}
+    # * {YYYY}
     string prefix?;
     # The starting number for the auto-id
     decimal startingNumber?;
     # Indicates zero-padding. Must be between 0 and 10 "0" (zero) characters
     string fill?;
     # The suffix. Can include the date tokens:
-    #   * {DD}
-    #   * {MM}
-    #   * {YY}
-    #   * {YYYY}
+    # * {DD}
+    # * {MM}
+    # * {YY}
+    # * {YYYY}
     string suffix?;
 };
 
@@ -1157,23 +1167,23 @@ public type CopyWorkspaceHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -1193,7 +1203,7 @@ public type DashboardAddWorkspaceShareAdditionalDetails record {
     # Email address of the user responsible for the event
     string emailAddress;
     # Indicates the access level granted to the group or user.
-    # 
+    #
     # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the dashboard
     "VIEWER"|"EDITOR"|"EDITOR_SHARE"|"ADMIN" accessLevel?;
     # Id of the group that the workspace was shared to. (Specific to share to group actions)
@@ -1216,19 +1226,19 @@ public type GetSheetQueries record {
     # Allows COMMENTER access for inputs and return values. For backwards-compatibility, VIEWER is the default. For example, to see whether a user has COMMENTER access for a sheet, use accessApiLevel=1
     decimal accessApiLevel = 0;
     # A comma-separated list of optional elements to include in the response:
-    #   * **attachments** - includes the metadata for sheet-level and row-level attachments. To include discussion attachments, both attachments and discussions must be present in the include list.
-    #   * **columnType** -includes columnType attribute in the row's cells indicating the type of the column the cell resides in.
-    #   * **crossSheetReferences** - includes the cross-sheet references
-    #   * **discussions** - includes sheet-level and row-level discussions. To include discussion attachments, both attachments and discussions must be present in the include list.
-    #   * **filters** - includes filteredOut attribute indicating if the row should be displayed or hidden according to the sheet's filters.
-    #   * **filterDefinitions** - includes type of filter, operators used, and criteria
-    #   * **format** -  includes column, row, cell, and summary fields formatting.
-    #   * **ganttConfig** - includes Gantt chart details.
-    #   * **objectValue** - when used in combination with a level query parameter, includes the email addresses for multi-contact data.
-    #   * **ownerInfo** - includes the owner's email address and the owner's user Id.
-    #   * **rowPermalink** - includes permalink attribute that represents a direct link to the row in the Smartsheet application.
-    #   * **source** - adds the Source object indicating which report, sheet  Sight (aka dashboard), or template the sheet was created from, if any.
-    #   * **writerInfo** - includes createdBy and modifiedBy attributes on the row or summary fields, indicating the row or summary field's creator, and last modifier
+    # * **attachments** - includes the metadata for sheet-level and row-level attachments. To include discussion attachments, both attachments and discussions must be present in the include list.
+    # * **columnType** -includes columnType attribute in the row's cells indicating the type of the column the cell resides in.
+    # * **crossSheetReferences** - includes the cross-sheet references
+    # * **discussions** - includes sheet-level and row-level discussions. To include discussion attachments, both attachments and discussions must be present in the include list.
+    # * **filters** - includes filteredOut attribute indicating if the row should be displayed or hidden according to the sheet's filters.
+    # * **filterDefinitions** - includes type of filter, operators used, and criteria
+    # * **format** -  includes column, row, cell, and summary fields formatting.
+    # * **ganttConfig** - includes Gantt chart details.
+    # * **objectValue** - when used in combination with a level query parameter, includes the email addresses for multi-contact data.
+    # * **ownerInfo** - includes the owner's email address and the owner's user Id.
+    # * **rowPermalink** - includes permalink attribute that represents a direct link to the row in the Smartsheet application.
+    # * **source** - adds the Source object indicating which report, sheet  Sight (aka dashboard), or template the sheet was created from, if any.
+    # * **writerInfo** - includes createdBy and modifiedBy attributes on the row or summary fields, indicating the row or summary field's creator, and last modifier
     "attachments"|"columnType"|"crossSheetReferences"|"discussions"|"filters"|"filterDefinitions"|"format"|"ganttConfig"|"objectValue"|"ownerInfo"|"rowPermalink"|"source"|"writerInfo" include?;
     # Specifies whether object data types, such as multi-contact data are returned in a backwards-compatible, text format in text/number columns.<br>  - Set `level=0` (default) to use text/number columns for multi-contact data and multi-picklist data.<br>  - Set `level=1` to use multiple-entry contact list columns for multi-contact data; multi-picklist data is returned in text/number columns.<br>  - Set `level=2` to use multiple-entry contact list columns for multi-contact data and use multiple-entry picklist columns for multi-picklist data
     int level = 0;
@@ -1247,10 +1257,10 @@ public type GetSheetQueries record {
     # A comma-separated list of row numbers on which to filter the rows included in the result. Non-existent row numbers are ignored
     string rowNumbers?;
     # A comma-separated list of element types to exclude from the response:
-    #   * **filteredOutRows** - excludes filtered-out rows from response payload if a sheet filter is applied; includes total number of filtered rows
-    #   * **linkInFromCellDetails** - excludes the following attributes from the **cell.linkInFromCell** object: `columnId`, `rowId`, `status`
-    #   * **linksOutToCellsDetails** - excludes the following attributes from the **cell.linksOutToCells** array elements: `columnId`, `rowId`, `status`
-    #   * **nonexistentCells** - excludes empty cells
+    # * **filteredOutRows** - excludes filtered-out rows from response payload if a sheet filter is applied; includes total number of filtered rows
+    # * **linkInFromCellDetails** - excludes the following attributes from the **cell.linkInFromCell** object: `columnId`, `rowId`, `status`
+    # * **linksOutToCellsDetails** - excludes the following attributes from the **cell.linksOutToCells** array elements: `columnId`, `rowId`, `status`
+    # * **nonexistentCells** - excludes empty cells
     "filteredOutRows"|"linkInFromCellDetails"|"linksOutToCellsDetails"|"nonexistentCells" exclude?;
     # Which page to return. Defaults to 1 if not specified. If you specify a value greater than the total number of pages, the last page of results is returned
     decimal page = 1;
@@ -1260,10 +1270,15 @@ public type GetSheetQueries record {
 
 # All objects a user has access to, including dashboards, folders, reports, sheets, and templates
 public type Home record {
+    # Reports contained in folder
     Report[] reports?;
+    # Sheets contained in folder
     Sheet[] sheets?;
+    # Folders contained in folder
     Folder[] folders?;
+    # Dashboards contained in folder
     Sight[] sights?;
+    # Templates contained in folder
     Template[] templates?;
 };
 
@@ -1271,12 +1286,15 @@ public type Report Sheet;
 
 # Sheet imported from CSV / XLSX file
 public type SheetImported record {
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel?;
     # Sheet name
     Name name?;
     # Sheet Id
     Id id?;
-    # Container type. Has 'sheet' value for the imported sheet
+    # Type of widget
     string 'type?;
     # URL that represents a direct link to the sheet in Smartsheet
     Permalink permalink?;
@@ -1301,7 +1319,7 @@ public type TokensGetOrRefreshQueries record {
     # (Optional) Must use either this value or client_secret. SHA-256 hash of your app secret concatenated with a pipe and the authorization code. For example, hash={SHA_256(app_secret|code)}
     string hash?;
     # **Deprecated** If supplied, must match the redirect URI you registered for your app
-    # 
+    #
     # # Deprecated
     @http:Query {name: "redirect_url"}
     @deprecated
@@ -1310,32 +1328,33 @@ public type TokensGetOrRefreshQueries record {
 
 # A list of fieldIds corresponding to all summary fields that were successfully deleted
 public type InlineResponse20067AllOf2 record {
+    # The result property
     decimal[] result?;
 };
 
 public type AutomationRule record {
-    # A timestamp of when the rule was originally added
+    # The date and time for when this request was originally created. Read-only
     Timestamp createdAt?;
     # Machine-readable reason a rule is disabled:
     # * `APPROVAL_COLUMN_MISSING` This rule's approval status column has been deleted.
-    # 
+    #
     # * `APPROVAL_COLUMN_WRONG_TYPE` The approval column must be a dropdown column.
-    # 
+    #
     # * `AUTOMATION_NOT_ENABLED_FOR_ORG` To create or edit automated actions,
     # you need to upgrade your organization account to a Business or Enterprise plan.
-    # 
+    #
     # * `COLUMN_MISSING` A column referenced by this rule has been deleted.
-    # 
+    #
     # * `COLUMN_TYPE_INCOMPATIBLE` A column referenced by this rule has been changed to an incompatible column type.
-    # 
+    #
     # * `NO_POTENTIAL_RECIPIENTS` This rule has no recipients that will be able to receive
     # notifications based on this sheet's permission settings or this account's approved domain sharing list.
-    # 
+    #
     # * `NO_VALID_SELECTED_COLUMNS` All selected columns for this rule have been deleted
     "APPROVAL_COLUMN_MISSING"|"APPROVAL_COLUMN_WRONG_TYPE"|"AUTOMATION_NOT_ENABLED_FOR_ORG"|"COLUMN_MISSING"|"COLUMN_TYPE_INCOMPATIBLE"|"NO_POTENTIAL_RECIPIENTS"|"NO_VALID_SELECTED_COLUMNS" disabledReason?;
     # `User` object containing `name` and `email` of the creator of this rule
     MiniUser createdBy?;
-    # The datetime for when the change was made to the rule
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp modifiedAt?;
     # Rule name as shown in the UI
     string name?;
@@ -1406,23 +1425,23 @@ public type SentupdaterequestsListHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -1445,10 +1464,14 @@ public type ListSightsQueries record {
 };
 
 public type UpdateShareRequest record {
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel;
 };
 
 public type InlineResponse20058AllOf2 record {
+    # The result property
     AddRowsObject[] result?;
 };
 
@@ -1458,23 +1481,23 @@ public type CopyRowsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -1523,23 +1546,23 @@ public type AddGroupMembersHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -1570,8 +1593,8 @@ public type UserDownloadSheetAccessReport record {
 # Represents the Queries record for the operation: row-discussions-list
 public type RowDiscussionsListQueries record {
     # A comma-separated list of optional elements to include in the response:
-    #   * **attachments** - effective only if comments is present, otherwise ignored
-    #   * **comments** - include all comments in threads
+    # * **attachments** - effective only if comments is present, otherwise ignored
+    # * **comments** - include all comments in threads
     "attachments"|"comments" include?;
     # The maximum number of items to return per page. Unless otherwise stated for a specific endpoint, defaults to 100. If only page is specified, defaults to a page size of 100. For reports, the default is 100 rows. If you need larger sets of data from your report, returns a maximum of 10,000 rows per request
     decimal pageSize = 100;
@@ -1604,23 +1627,23 @@ public type ListSheetsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -1658,23 +1681,23 @@ public type SetSheetPublishHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -1722,23 +1745,23 @@ public type AttachmentsDeleteHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -1795,7 +1818,9 @@ public type FormActivate record {
 };
 
 public type DashboardListing record {
+    # The date and time for when this request was originally created. Read-only
     Timestamp createdAt?;
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp modifiedAt?;
     # Asset name
     string name?;
@@ -1808,10 +1833,10 @@ public type DashboardListing record {
 # Represents the Queries record for the operation: copy-rows
 public type CopyRowsQueries record {
     # A comma-separated list of row elements to copy in addition to the cell data:
-    #   * **all** - specify a value of **all** to include everything (attachments, children, and discussions).
-    #   * **attachments**
-    #   * **children** -  if specified, any child rows of the rows specified in the request are also copied to the destination sheet, and parent-child relationships amongst rows are preserved within the destination sheet; if not specified, only the rows specified in the request are copied.
-    #   * **discussions**
+    # * **all** - specify a value of **all** to include everything (attachments, children, and discussions).
+    # * **attachments**
+    # * **children** -  if specified, any child rows of the rows specified in the request are also copied to the destination sheet, and parent-child relationships amongst rows are preserved within the destination sheet; if not specified, only the rows specified in the request are copied.
+    # * **discussions**
     "all"|"attachments"|"children"|"discussions" include?;
     # **true** or **false**: default is **false**. If set to **true**, specifying row Ids that do not exist within the source sheet does not cause an error response. If omitted or set to **false**, specifying row Ids that do not exist within the source sheet causes an error response (and no rows are copied)
     boolean ignoreRowsNotFound = false;
@@ -1829,23 +1854,23 @@ public type Timestamp2 TimestampDateTime|TimestampLong;
 # Represents the Headers record for the operation: tokens-getOrRefresh
 public type TokensGetOrRefreshHeaders record {
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -1864,6 +1889,7 @@ public type WorkspaceDelete record {
 };
 
 public type InlineResponse20059AllOf2 record {
+    # The result property
     decimal[] result?;
 };
 
@@ -1875,11 +1901,13 @@ public type InlineResponse20046AllOf2 record {
 public type Width decimal;
 
 public type UpdateRowsObject record {
+    # The date and time for when this request was originally created. Read-only
     Timestamp createdAt?;
     # Indicates whether the row is expanded or collapsed
     boolean expanded?;
     # Cells objects
     CellObjectForRows[] cells?;
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp modifiedAt?;
     # Row Id
     decimal id?;
@@ -1934,7 +1962,7 @@ public type SheetAddShareMemberAdditionalDetails record {
     # Email address of the user responsible for the event
     string emailAddress;
     # Indicates the access level granted to the user. 
-    # 
+    #
     # Note that this access level represents the access level that has been granted to the user via group membership; it is not the user's effective access level for the sheet
     "VIEWER"|"EDITOR"|"EDITOR_SHARE"|"ADMIN" accessLevel?;
     # Id of the group the user was added to
@@ -1965,23 +1993,23 @@ public type ProofsCreateProofRequestsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -2012,23 +2040,23 @@ public type ProofsDeleteProofRequestsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -2049,11 +2077,11 @@ public type InlineResponse20054AllOf2 record {
 # Represents the Queries record for the operation: get-folder
 public type GetFolderQueries record {
     # A comma-separated list of optional elements to include in the response:
-    #   * **source** - adds the Source object indicating which object the folder was created from, if any
-    #   * **distributionLink**
-    #   * **ownerInfo** Returns the user with owner permissions, or the user with admin permissions if there is no owner assigned. If no owner or admins are assigned, the Plan Asset Admin is returned. If no Plan Asset Admin is assigned, the System Admin is returned.
-    #   * **sheetVersion**
-    #   * **permalinks**
+    # * **source** - adds the Source object indicating which object the folder was created from, if any
+    # * **distributionLink**
+    # * **ownerInfo** Returns the user with owner permissions, or the user with admin permissions if there is no owner assigned. If no owner or admins are assigned, the Plan Asset Admin is returned. If no Plan Asset Admin is assigned, the System Admin is returned.
+    # * **sheetVersion**
+    # * **permalinks**
     "source"|"distributionLink"|"ownerInfo"|"sheetVersion" include?;
 };
 
@@ -2072,23 +2100,23 @@ public type SetReportPublishHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -2162,23 +2190,23 @@ public type AddAlternateEmailHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -2211,23 +2239,23 @@ public type DiscussionListAttachmentsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -2265,13 +2293,13 @@ public type CrossSheetReference record {
     # Cross-sheet reference Id, guaranteed unique within referencing sheet
     decimal id?;
     # Status of request:
-    #  * 'BLOCKED' - A reference is downstream of a circular issue.
-    #  * 'BROKEN' - The data source location (column, row or sheet) was deleted.
-    #  * 'CIRCULAR' - The formula reference is self referencing and cannot be resolved.
-    #  * 'DISABLED' - Updating the reference is temporarily disabled due to maintenance.
-    #  * 'INVALID/UNKNOWN' - The reference is new and had not been validated.
-    #  * 'NOT_SHARED' - No common shared users.
-    #  * 'OK' - The reference is in a good state
+    # * 'BLOCKED' - A reference is downstream of a circular issue.
+    # * 'BROKEN' - The data source location (column, row or sheet) was deleted.
+    # * 'CIRCULAR' - The formula reference is self referencing and cannot be resolved.
+    # * 'DISABLED' - Updating the reference is temporarily disabled due to maintenance.
+    # * 'INVALID/UNKNOWN' - The reference is new and had not been validated.
+    # * 'NOT_SHARED' - No common shared users.
+    # * 'OK' - The reference is in a good state
     "BLOCKED"|"BROKEN"|"CIRCULAR"|"DISABLED"|"INVALID/UNKNOWN"|"NOT-SHARED"|"OK" status?;
 };
 
@@ -2282,9 +2310,13 @@ public type Row record {
     Attachment[] attachments?;
     # URL that represents a direct link to the row in Smartsheet. Only returned if the include query string parameter contains rowPermalink
     string permaLink?;
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel?;
     # Columns of row. Only returned if the include query string parameter contains columns
     Column[] columns?;
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp modifiedAt?;
     # Discussions on the row. Only returned if the include query string parameter contains discussions
     Discussion[] discussions?;
@@ -2292,6 +2324,7 @@ public type Row record {
     string format?;
     # Sheet version number that is incremented every time a sheet is modified
     decimal version?;
+    # The date and time for when this request was originally created. Read-only
     Timestamp createdAt?;
     # Indicates whether the row is expanded or collapsed
     boolean expanded?;
@@ -2324,7 +2357,7 @@ public type Row record {
 
 public type ReportPublish record {
     # URL for 'Read-Only Full' view of the published report.
-    # 
+    #
     # Only returned in a response if **readOnlyFullEnabled** = **true**
     string readOnlyFullUrl?;
     # (Required) If **true**, a rich version of the report is published with the ability to download row
@@ -2334,12 +2367,12 @@ public type ReportPublish record {
     # * If **ALL**, it is available to anyone who has the link.
     # * If **ORG**, it is available only to members of the report owner's Smartsheet organization account.
     # * If **SHARED**, it is available only to users shared to the item.
-    # 
+    #
     # Only returned in a response if **readOnlyFullEnabled** = **true**
     string readOnlyFullAccessibleBy?;
     # **Deprecated** Indicates whether the left nav toolbar is displayed. The default, or **true**, is to display the toolbar.
     # If **false**, hides the toolbar
-    # 
+    #
     # # Deprecated
     @deprecated
     boolean readOnlyFullShowToolbar?;
@@ -2365,23 +2398,23 @@ public type GetContactHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -2393,23 +2426,23 @@ public type ShareWorkspaceGetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -2430,23 +2463,23 @@ public type GetFolderHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -2458,23 +2491,23 @@ public type UpdaterequestsListHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -2491,23 +2524,23 @@ public type ColumnsListOnSheetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -2526,23 +2559,23 @@ public type AddImageToCellHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -2579,7 +2612,7 @@ public type SheetAddShareAdditionalDetails record {
     # Email address of the user responsible for the event
     string emailAddress;
     # Indicates the access level granted to the group or user. 
-    # 
+    #
     # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the sheet
     "VIEWER"|"EDITOR"|"EDITOR_SHARE"|"ADMIN" accessLevel?;
     # Id of the group that was added to the sheet's sharing list. (Specific to share to group actions)
@@ -2603,35 +2636,38 @@ public type DiscussionDeleteHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
 };
 
 public type SummaryField record {
+    # URL link for hyperl
     Hyperlink hyperlink?;
+    # URL to the small preview image for this template. Only applicable to non-blank public templates
     Image image?;
     # When applicable for PICKLIST column type
     string symbol?;
     # Array of ContactOption objects to specify a pre-defined list of values for the column. Column type must be CONTACT_LIST
     ContactOption[] contactOptions?;
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp modifiedAt?;
     # The format descriptor. Only returned if the include query string parameter contains format and this column has a non-default format applied to it
     string format?;
@@ -2641,9 +2677,11 @@ public type SummaryField record {
     ObjectValue objectValue?;
     # Arbitrary name, must be unique within summary
     string title?;
+    # Type of widget
     "ABSTRACT_DATETIME"|"CHECKBOX"|"CONTACT_LIST"|"DATE"|"DATETIME"|"DURATION"|"MULTI_CONTACT_LIST"|"MULTI_PICKLIST"|"PICKLIST"|"PREDECESSOR"|"TEXT_NUMBER" 'type?;
     # Visual representation of cell contents, as presented to the user in the UI
     string displayValue?;
+    # The date and time for when this request was originally created. Read-only
     Timestamp createdAt?;
     # User object containing name and email of the creator of this summary field
     MiniUser createdBy?;
@@ -2687,7 +2725,9 @@ public type Sheet record {
     # Array of Attachment objects.
     # Only returned if the [include](/api/smartsheet/openapi/sheets/getsheet) query string parameter contains **attachments**
     Attachment[] attachments?;
+    # Columns of row. Only returned if the include query string parameter contains columns
     Column[] columns?;
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp modifiedAt?;
     # Array of Discussion objects
     # Only returned if the [include](/api/smartsheet/openapi/sheets/getsheet) query string parameter contains **discussions**
@@ -2705,6 +2745,7 @@ public type Sheet record {
     boolean hasSummaryFields?;
     # Indicates whether "Gantt View" is enabled
     boolean ganttEnabled?;
+    # The date and time for when this request was originally created. Read-only
     Timestamp createdAt?;
     # Resource Management type. Indicates the type of RM that is enabled
     "NONE"|"LEGACY_RESOURCE_MANAGEMENT"|"RESOURCE_MANAGEMENT_BY_SMARTSHEET" resourceManagementType?;
@@ -2716,6 +2757,9 @@ public type Sheet record {
     string owner?;
     # Represents the entire summary, or a list of defined fields and values, for a specific sheet
     SheetSummary summary?;
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel?;
     # Returned only if the sheet belongs to an expired trial (value = **true**)
     boolean readOnly?;
@@ -2740,7 +2784,7 @@ public type Sheet record {
     # URL that represents a direct link to the sheet in Smartsheet
     string permalink?;
     # **Deprecated** Returned only if the user has marked this sheet as a favorite in their Home tab (value = **true**)
-    # 
+    #
     # # Deprecated
     @deprecated
     boolean favorite?;
@@ -2754,23 +2798,23 @@ public type UpdateGroupHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -2782,23 +2826,23 @@ public type DeleteSummaryFieldsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -2849,23 +2893,23 @@ public type SetSightPublishStatusHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -2902,23 +2946,23 @@ public type CreateWorkspaceHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -2930,12 +2974,12 @@ public type CreateWorkspaceHeaders record {
 # Represents the Queries record for the operation: list-asset-shares
 public type ListAssetSharesQueries record {
     # Request query parameter used in endpoints that support token based pagination.
-    # 
+    #
     # The maximum amount of items to return in the response. The default and minimum are 100
     @constraint:Int {minValue: 100}
     int:Signed32 maxItems = 100;
     # The id of the asset. Used in combination with assetType to determine the asset.
-    # 
+    #
     # Depending on the asset, this may be a numeric or string value
     string assetId;
     # The lastKey token returned from the previous page of results. If not specified,
@@ -2982,6 +3026,7 @@ public type InlineResponse20042AllOf2 record {
 public type AbstractDatetimeObjectValue record {
     # Datetime, in the **date-time** format defined by <a href="https://tools.ietf.org/html/rfc3339#section-5.6" target="_blank" rel="noopener noreferrer">RFC 3339, section 5.6</a>
     string value?;
+    # Search result object type (attachment, dashboard, discussion, folder, report, row, sheet, summaryField, template, or workspace)
     "ABSTRACT_DATETIME" objectType?;
 };
 
@@ -3000,23 +3045,23 @@ public type AttachmentsVersionListHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -3066,6 +3111,7 @@ public type UserSendInvite record {
 };
 
 public type InlineResponse20090AllOf2 record {
+    # The result property
     WorkspaceListing result?;
 };
 
@@ -3080,23 +3126,23 @@ public type DeleteRowsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -3105,7 +3151,9 @@ public type DeleteRowsHeaders record {
 public type Group record {
     # Group owner’s email address
     string owner?;
+    # The date and time for when this request was originally created. Read-only
     Timestamp createdAt?;
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp modifiedAt?;
     # Group name
     string name?;
@@ -3132,6 +3180,7 @@ public type InlineResponse20076AllOf2 record {
 };
 
 public type InlineResponse20023AllOf2 record {
+    # The result property
     ShareResponse[] result?;
 };
 
@@ -3153,9 +3202,11 @@ public type DeleteSummaryFieldsQueries record {
 public type DateObjectValue record {
     # Date in the **full-date** format defined by [(https://tools.ietf.org/html/rfc3339#section-5.6" target="_blank" rel="noopener noreferrer">RFC 3339, section 5.6]</a>
     string value?;
+    # Search result object type (attachment, dashboard, discussion, folder, report, row, sheet, summaryField, template, or workspace)
     "DATE" objectType?;
 };
 
+# The Timestamp property
 public type Timestamp TimestampDateTime|TimestampNumber;
 
 # Represents the Headers record for the operation: attachments-attachToComment
@@ -3164,23 +3215,23 @@ public type AttachmentsAttachToCommentHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -3204,23 +3255,23 @@ public type ListSightSharesHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -3249,23 +3300,23 @@ public type UpdateSheetShareHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -3311,23 +3362,23 @@ public type CreateSheetInWorkspaceHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -3341,17 +3392,17 @@ public type CreateWorkspaceQueries record {
     # Allows COMMENTER access for inputs and return values. For backwards-compatibility, VIEWER is the default. For example, to see whether a user has COMMENTER access for a sheet, use accessApiLevel=1
     decimal accessApiLevel = 0;
     # A comma-separated list of elements to include:
-    #   * **all**
-    #   * **attachments**
-    #   * **brand**
-    #   * **cellLinks** - includes cross-sheet references
-    #   * **data** - includes formatting
-    #   * **discussions** - includes comments
-    #   * **filters**
-    #   * **forms**
-    #   * **ruleRecipients**
-    #   * **rules**
-    #   * **shares**
+    # * **all**
+    # * **attachments**
+    # * **brand**
+    # * **cellLinks** - includes cross-sheet references
+    # * **data** - includes formatting
+    # * **discussions** - includes comments
+    # * **filters**
+    # * **forms**
+    # * **ruleRecipients**
+    # * **rules**
+    # * **shares**
     # NOTE: Cell history is not copied, regardless of which include parameter values are specified
     "all"|"attachments"|"brand"|"cellLinks"|"data"|"discussions"|"filters"|"forms"|"ruleRecipients"|"rules"|"shares" include?;
     # A comma-separated list of references to NOT re-map for the newly created folder
@@ -3375,6 +3426,7 @@ public type Webhook record {
     Timestamp createdAt?;
     # Details about the reason the webhook was disabled. Read-only. Only present when enabled=false
     string disabledDetails?;
+    # The WebhookStats property
     WebhookStats stats?;
     # Id of the object that is subscribed to. Specified when a webhook is created and cannot be changed
     int scopeObjectId?;
@@ -3390,12 +3442,15 @@ public type Webhook record {
     # Shared secret for this Webhook, randomly generated by Smartsheet. Read-only. See [Authenticating Callbacks](/api/smartsheet/guides/webhooks/webhook-callbacks#authenticating-callbacks-optional) for details about how this value can be used
     string sharedSecret?;
     # The webhook's status.
-    # 
+    #
     # See [Webhook Status](/api/smartsheet/guides/webhooks/webhook-status) for details
     "DISABLED_ADMINISTRATIVE"|"DISABLED_APP_REVOKED"|"DISABLED_BY_OWNER"|"DISABLED_CALLBACK_FAILED"|"DISABLED_SCOPE_INACCESSIBLE"|"DISABLED_VERIFICATION_FAILED"|"ENABLED"|"NEW_NOT_VERIFIED" status?;
 };
 
 public type SharesshareIdBody record {
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel?;
 };
 
@@ -3413,23 +3468,23 @@ public type ShareSheetGetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -3470,15 +3525,15 @@ public type DashboardDelete record {
 # Represents the Queries record for the operation: copy-folder
 public type CopyFolderQueries record {
     # A comma-separated list of elements to copy:
-    #   * **attachments**
-    #   * **cellLinks** - includes cross-sheet references
-    #   * **data** - includes formatting
-    #   * **discussions** - includes comments
-    #   * **filters**
-    #   * **forms**
-    #   * **ruleRecipients** -- includes notification recipients, must also include rules when using this attribute
-    #   * **rules** -- includes notifications and workflow rules
-    #   * **shares** |
+    # * **attachments**
+    # * **cellLinks** - includes cross-sheet references
+    # * **data** - includes formatting
+    # * **discussions** - includes comments
+    # * **filters**
+    # * **forms**
+    # * **ruleRecipients** -- includes notification recipients, must also include rules when using this attribute
+    # * **rules** -- includes notifications and workflow rules
+    # * **shares** |
     # NOTE: Cell history is not copied, regardless of which include parameter values are specified
     "attachments"|"cellLinks"|"data"|"discussions"|"filters"|"forms"|"ruleRecipients"|"rules"|"shares" include?;
     # A comma-separated list of references to NOT re-map for the newly created folder
@@ -3493,23 +3548,23 @@ public type AttachmentsVersionUploadHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -3524,23 +3579,23 @@ public type ImportSheetIntoWorkspaceHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -3555,12 +3610,17 @@ public type ImportSheetIntoWorkspaceHeaders record {
 };
 
 public type InlineResponse20021AllOf2 record {
+    # The result property
     SearchResultItem[] result?;
 };
 
 # Sheet created from scratch using the specified columns
 public type SheetCreated record {
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel?;
+    # Columns of row. Only returned if the include query string parameter contains columns
     Columns columns?;
     # Sheet name
     Name name?;
@@ -3583,23 +3643,23 @@ public type GetWebhookHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -3611,23 +3671,23 @@ public type ListSheetSharesHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -3638,14 +3698,14 @@ public type GetReportQueries record {
     # Allows COMMENTER access for inputs and return values. For backwards-compatibility, VIEWER is the default. For example, to see whether a user has COMMENTER access for a sheet, use accessApiLevel=1
     decimal accessApiLevel = 0;
     # A comma-separated list of optional elements to include in the response:
-    #   * **attachments**
-    #   * **discussions**
-    #   * **proofs**
-    #   * **format**
-    #   * **objectValue** - when used in combination with a level query parameter, includes the email addresses for multi-contact data
-    #   * **scope** - adds the report's scope to the response
-    #   * **source** - adds the Source object indicating which report the report was created from, if any
-    #   * **sourceSheets**
+    # * **attachments**
+    # * **discussions**
+    # * **proofs**
+    # * **format**
+    # * **objectValue** - when used in combination with a level query parameter, includes the email addresses for multi-contact data
+    # * **scope** - adds the report's scope to the response
+    # * **source** - adds the Source object indicating which report the report was created from, if any
+    # * **sourceSheets**
     "attachments"|"discussions"|"proofs"|"format"|"objectValue"|"scope"|"source"|"sourceSheets" include?;
     # specifies whether new functionality, such as multi-contact data is returned in a backwards-compatible, text format (level=0, default), multi-contact data (level=1), or multi-picklist data (level=3)
     int level = 0;
@@ -3672,23 +3732,23 @@ public type UpdateSightHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -3708,7 +3768,7 @@ public type DiscussionUpdate record {
 
 public type ContainerDestinationForMove record {
     # Type of destination container.
-    # 
+    #
     # The `"home"` enum is **Deprecated** since March 25, 2025, and will be removed
     "folder"|"home"|"workspace"? destinationType?;
     # The ID of the destination container
@@ -3730,23 +3790,23 @@ public type CopyFolderHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -3772,23 +3832,23 @@ public type SentupdaterequestGetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -3821,7 +3881,7 @@ public type UserAddToAccountAdditionalDetails record {
     # Email address of the user responsible for the event
     string emailAddress;
     # Comma-delimited list of user types, e.g. `SYSTEM_ADMIN`, `LICENSED_USER`, `GROUP_ADMIN`, `RESOURCE_VIEWER`, `JIRA_ADMIN`, `JIRA_USER`, `SALESFORCE_ADMIN`, `SALESFORCE_USER`. 
-    # 
+    #
     # The full list of available user types can be seen <a href="https://help.smartsheet.com/learning-track/shared-users/user-types-and-permissions" target="_blank" rel="noopener noreferrer">here</a>. Please notice that user types Unlicensed User and Free Collaborator are not applicable for this event
     string userTypes?;
 };
@@ -3846,12 +3906,13 @@ public type ColumnObjectAttributes record {
     string description?;
     # Column title
     string title?;
+    # Type of widget
     "ABSTRACT_DATETIME"|"CHECKBOX"|"CONTACT_LIST"|"DATE"|"DATETIME"|"DURATION"|"MULTI_CONTACT_LIST"|"MULTI_PICKLIST"|"PICKLIST"|"PREDECESSOR"|"TEXT_NUMBER" 'type?;
     # Read only. The level of the column type. Each element in the array is set to one of the following values:
-    #  * **0**: TEXT_NUMBER, CONTACT_LIST, or PICKLIST
-    #  * **1**: MULTI_CONTACT_LIST
-    #  * **2**: MULTI_PICKLIST
-    # 
+    # * **0**: TEXT_NUMBER, CONTACT_LIST, or PICKLIST
+    # * **1**: MULTI_CONTACT_LIST
+    # * **2**: MULTI_PICKLIST
+    #
     # See [Versioning and changes](/api/smartsheet/guides/basics/versioning-and-changes)
     decimal version?;
     # Object that describes how the the System Column type of "AUTO_NUMBER" is auto-generated
@@ -3875,7 +3936,7 @@ public type SheetAddWorkspaceShareAdditionalDetails record {
     # Email address of the user responsible for the event
     string emailAddress;
     # Indicates the access level granted to the group or user. 
-    # 
+    #
     # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the sheet
     "VIEWER"|"EDITOR"|"EDITOR_SHARE"|"ADMIN" accessLevel?;
     # Id of the group that the workspace was shared to. (Specific to share to group actions)
@@ -3904,23 +3965,23 @@ public type MoveSightHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -3937,23 +3998,23 @@ public type GetCrosssheetReferenceHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -3969,6 +4030,9 @@ public type DeleteReportShareQueries record {
 
 # Sheet created from template
 public type SheetCreatedFromTemplate record {
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel?;
     # Sheet name
     Name name?;
@@ -3981,7 +4045,7 @@ public type SheetCreatedFromTemplate record {
 # Represents the Queries record for the operation: get-folder-metadata
 public type GetFolderMetadataQueries record {
     # A comma-separated list of optional elements to include in the response:
-    #   * **source** - adds the Source object indicating which object this resource was created from, if any
+    # * **source** - adds the Source object indicating which object this resource was created from, if any
     "source" include?;
     # You can optionally choose to receive and send dates/times in numeric format, as milliseconds since the UNIX epoch (midnight on January 1, 1970 in UTC time), using the query string parameter numericDates with a value of true. This query parameter works for any API request
     boolean numericDates = false;
@@ -4000,17 +4064,17 @@ public type UpdateWebhookRequest record {
 # Represents the Queries record for the operation: copy-workspace
 public type CopyWorkspaceQueries record {
     # A comma-separated list of elements to include:
-    #   * **all**
-    #   * **attachments**
-    #   * **brand**
-    #   * **cellLinks** - includes cross-sheet references
-    #   * **data** - includes formatting
-    #   * **discussions** - includes comments
-    #   * **filters**
-    #   * **forms**
-    #   * **ruleRecipients**
-    #   * **rules**
-    #   * **shares**
+    # * **all**
+    # * **attachments**
+    # * **brand**
+    # * **cellLinks** - includes cross-sheet references
+    # * **data** - includes formatting
+    # * **discussions** - includes comments
+    # * **filters**
+    # * **forms**
+    # * **ruleRecipients**
+    # * **rules**
+    # * **shares**
     # NOTE: Cell history is not copied, regardless of which include parameter values are specified
     "all"|"attachments"|"brand"|"cellLinks"|"data"|"discussions"|"filters"|"forms"|"ruleRecipients"|"rules"|"shares" include?;
     # A comma-separated list of references to NOT re-map for the newly created folder
@@ -4053,15 +4117,16 @@ public type DashboardAddPublish record {
 # Represents the Queries record for the operation: list-home-contents
 public type ListHomeContentsQueries record {
     # A comma-separated list of optional elements to include in the response:
-    #   * **source** - adds the Source object indicating which object the folder was created from, if any
-    #   * **distributionLink**
-    #   * **ownerInfo** Returns the user with owner permissions, or the user with admin permissions if there is no owner assigned. If no owner or admins are assigned, the Plan Asset Admin is returned. If no Plan Asset Admin is assigned, the System Admin is returned.
-    #   * **sheetVersion**
-    #   * **permalinks**
+    # * **source** - adds the Source object indicating which object the folder was created from, if any
+    # * **distributionLink**
+    # * **ownerInfo** Returns the user with owner permissions, or the user with admin permissions if there is no owner assigned. If no owner or admins are assigned, the Plan Asset Admin is returned. If no Plan Asset Admin is assigned, the System Admin is returned.
+    # * **sheetVersion**
+    # * **permalinks**
     "source"|"distributionLink"|"ownerInfo"|"sheetVersion" include?;
 };
 
 public type InlineResponse2006AllOf2 record {
+    # The result property
     Folder[] result?;
 };
 
@@ -4071,23 +4136,23 @@ public type RowDiscussionsListHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -4108,23 +4173,23 @@ public type ListHomeContentsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -4136,23 +4201,23 @@ public type ColumnDeleteHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -4166,23 +4231,23 @@ public type ProofsDeleteHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -4203,23 +4268,23 @@ public type DeleteReportShareHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -4231,23 +4296,23 @@ public type AutomationrulesListHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -4266,31 +4331,34 @@ public type AddUserHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
 };
 
 public type SummaryFieldAddImage record {
+    # URL to the small preview image for this template. Only applicable to non-blank public templates
     Image image?;
+    # The date and time for when this request was originally created. Read-only
     Timestamp createdAt?;
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp modifiedAt?;
     # Field index or position. This number is zero-based
     decimal index?;
@@ -4304,6 +4372,7 @@ public type SummaryFieldAddImage record {
     decimal id?;
     # Arbitrary name, must be unique within summary
     string title?;
+    # Type of widget
     "ABSTRACT_DATETIME"|"CHECKBOX"|"CONTACT_LIST"|"DATE"|"DATETIME"|"DURATION"|"MULTI_CONTACT_LIST"|"MULTI_PICKLIST"|"PICKLIST"|"PREDECESSOR"|"TEXT_NUMBER" 'type?;
     # Indicates whether the field is locked
     boolean locked?;
@@ -4317,30 +4386,32 @@ public type GetSightHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
 };
 
 public type PaginatedFolderListItem record {
+    # The date and time for when this request was originally created. Read-only
     Timestamp2 createdAt;
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp2 modifiedAt;
     # Resource name
     string name;
@@ -4385,20 +4456,20 @@ public type Type "ABSTRACT_DATETIME"|"CHECKBOX"|"CONTACT_LIST"|"DATE"|"DATETIME"
 # Represents the Queries record for the operation: list-webhooks
 public type ListWebhooksQueries record {
     # **DEPRECATED - As early as the sunset date specified in this [Changelog entry](/api/smartsheet/changelog#2025-08-04), the unlimited value range will be discontinued (sunset) to reduce latency, mitigate performance issues, and add stability, especially for users with many webhooks.** See the [Changelog entry](/api/smartsheet/changelog#2025-08-04) for migration instructions and details.
-    # 
+    #
     # The maximum number of items to return per page. Unless otherwise stated for a
     # specific endpoint, defaults to 100. If only page is specified, defaults to a
     # page size of 100. For reports, the default is 100 rows. If you need larger
     # sets of data from your report, returns a maximum of 10,000 rows per request
-    # 
+    #
     # # Deprecated
     @deprecated
     decimal pageSize = 100;
     # **DEPRECATED - As early as the sunset date specified in this [Changelog entry](/api/smartsheet/changelog#2025-08-04), this parameter will be discontinued (sunset) to reduce latency, mitigate performance issues, and add stability, especially for users with many webhooks.** See the [Changelog entry](/api/smartsheet/changelog#2025-08-04) for migration instructions and details.
-    # 
+    #
     # If true, include all results, that is, do not paginate. Mutually exclusive
     # with page and pageSize (they are ignored if includeAll=true is specified)
-    # 
+    #
     # # Deprecated
     @deprecated
     boolean includeAll = false;
@@ -4412,37 +4483,42 @@ public type InlineResponse20092AllOf2 record {
 };
 
 # **DEPRECATED - As early as the sunset date specified in this [Changelog entry](/api/smartsheet/changelog#2025-08-04), this endpoint will be discontinued.** Please refer to the [changelog entry](/api/smartsheet/changelog#2025-08-04) for more details.
-# 
+#
 # Share object used for various sharing relation operations
 public type Share record {
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel?;
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp modifiedAt?;
     # The subject of the email that is optionally sent to notify the recipient. You can specify this attribute
     # in a request, but it is never present in a response
     string subject?;
     # Group Id if the share is a group share, else null
     decimal groupId?;
-    # The type of this share. One of the following values: GROUP or USER
+    # Type of widget
     string 'type?;
     # The message included in the body of the email that is optionally sent to the recipient. You can specify
     # this attribute in a request, but it is never present in a response
     string message?;
     # User Id if the share is a user share, else null
     decimal userId?;
+    # The date and time for when this request was originally created. Read-only
     Timestamp createdAt?;
     # Indicates whether to send a copy of the email to the sharer of the sheet. You can specify this attribute
     # in a request, but it is never present in a response
     boolean ccMe?;
     # The scope of this share. One of the following values:
-    #   * **ITEM**: an item-level share (that is, the specific object to which the share applies is shared with
-    #     the user or group).
-    #   * **WORKSPACE**: a workspace-level share (that is, the workspace that contains the object to which the
-    #     share applies is shared with the user or group)
+    # * **ITEM**: an item-level share (that is, the specific object to which the share applies is shared with
+    # the user or group).
+    # * **WORKSPACE**: a workspace-level share (that is, the workspace that contains the object to which the
+    # share applies is shared with the user or group)
     string scope?;
     # If a user share and user is also a contact, the user's full name. If a group share, the group's name
     string name?;
     # Share Id.
-    # 
+    #
     # **NOTE**: unlike other Smartsheet object Ids, this Id is an alphanumeric string
     string id?;
     # User's primary email address for user shares
@@ -4498,6 +4574,7 @@ public type AutomationrulesListQueries record {
 public type MultiContactObjectValue record {
     # List of Contacts
     ContactObjectValue[] value?;
+    # Search result object type (attachment, dashboard, discussion, folder, report, row, sheet, summaryField, template, or workspace)
     "MULTI_CONTACT" objectType?;
 };
 
@@ -4537,23 +4614,23 @@ public type ShareSheetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -4565,23 +4642,23 @@ public type SentupdaterequestDeleteHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -4595,6 +4672,7 @@ public type InlineResponse2005AllOf2 record {
 };
 
 public type InlineResponse2008AllOf2 record {
+    # The result property
     SheetCreated|SheetCreatedFromTemplate result?;
 };
 
@@ -4604,23 +4682,23 @@ public type ResetSharedSecretHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -4630,10 +4708,10 @@ public type ResetSharedSecretHeaders record {
 };
 
 # Indicates who can access the 'Edit by Anyone' view of the published sheet:
-#   * ALL - available to anyone who has the link.
-#   * ORG - available only to members of the sheet owner's Smartsheet organization account.
-#   * SHARED - available only to users shared to the item.
-# 
+# * ALL - available to anyone who has the link.
+# * ORG - available only to members of the sheet owner's Smartsheet organization account.
+# * SHARED - available only to users shared to the item.
+#
 # Only returned in the response if **readWriteEnabled = true**
 public type ReadWriteAccessibleBy "ALL"|"ORG"|"SHARED";
 
@@ -4650,8 +4728,8 @@ public type LastKey string;
 # Represents the Queries record for the operation: proofs-listDiscussions
 public type ProofsListDiscussionsQueries record {
     # A comma-separated list of optional elements to include in the response:
-    #   * **attachments** - effective only if comments is present, otherwise ignored
-    #   * **comments** - include all comments in threads
+    # * **attachments** - effective only if comments is present, otherwise ignored
+    # * **comments** - include all comments in threads
     "attachments"|"comments" include?;
     # The maximum number of items to return per page. Unless otherwise stated for a specific endpoint, defaults to 100. If only page is specified, defaults to a page size of 100. For reports, the default is 100 rows. If you need larger sets of data from your report, returns a maximum of 10,000 rows per request
     decimal pageSize = 100;
@@ -4672,23 +4750,23 @@ public type AttachmentsAttachToSheetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -4701,7 +4779,7 @@ public type DashboardAddShareMemberAdditionalDetails record {
     # Email address of the user responsible for the event
     string emailAddress;
     # Indicates the access level granted to the group or user. 
-    # 
+    #
     # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the dashboard
     "VIEWER"|"EDITOR"|"EDITOR_SHARE"|"ADMIN" accessLevel?;
     # Id of the group that was added to the dashboard's sharing list. (Specific to share to group actions)
@@ -4733,6 +4811,7 @@ public type SheetCreateCellLink record {
 public type TimestampNumber decimal;
 
 public type InlineResponse2007AllOf2 record {
+    # The result property
     Folder result?;
 };
 
@@ -4756,7 +4835,7 @@ public type ReportAddWorkspaceShareAdditionalDetails record {
     # Email address of the user responsible for the event
     string emailAddress;
     # Indicates the access level granted to the group or user. 
-    # 
+    #
     # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     "VIEWER"|"EDITOR"|"EDITOR_SHARE"|"ADMIN" accessLevel?;
     # Id of the group that the workspace was shared to. (Specific to share to group actions)
@@ -4790,23 +4869,23 @@ public type ProofsListDiscussionsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -4831,7 +4910,7 @@ public type ColumnToCreateASheet record {
     SystemColumnType systemColumnType?;
     # Column title
     Title title?;
-    # See [Column Types](/api/smartsheet/openapi/columns)
+    # Type of widget
     Type 'type?;
     # Returned only if the column is the Primary Column (value = **true**)
     Primary primary?;
@@ -4850,23 +4929,23 @@ public type ProofsListAttachmentsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -4878,23 +4957,23 @@ public type MoveRowsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -4909,23 +4988,23 @@ public type DeleteSightHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -4958,23 +5037,23 @@ public type ListWebhooksHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -4986,19 +5065,22 @@ public type InlineResponse20048AllOf2 record {
 };
 
 public type CreateShareRequest record {
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel;
     # The subject of the email that is optionally sent to notify the recipient.
-    # 
+    #
     # Must set the `sendEmail` query parameter to **true** for this parameter to take effect
     string subject?;
     # Indicates whether to send a copy of the email to the sharer of the sheet.
-    # 
+    #
     # Must set the `sendEmail` query parameter to **true** for this parameter to take effect
     boolean ccMe?;
     # The id of the group to share to. Must be provided if `email` is not provided
     decimal groupId?;
     # The message included in the body of the email that is optionally sent to the recipient.
-    # 
+    #
     # Must set the `sendEmail` query parameter to **true** for this parameter to take effect
     string message?;
     # The primary email address of a user to share to. Must be provided if `groupId` is not provided
@@ -5025,23 +5107,23 @@ public type ListEventsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -5055,7 +5137,7 @@ public type ListEventsHeaders record {
 # Represents the Queries record for the operation: delete-asset-share
 public type DeleteAssetShareQueries record {
     # The id of the asset. Used in combination with assetType to determine the asset.
-    # 
+    #
     # Depending on the asset, this may be a numeric or string value
     string assetId;
     # The type of the asset. Used in combination with assetId to determine the asset
@@ -5066,7 +5148,7 @@ public type ReportAddShareAdditionalDetails record {
     # Email address of the user responsible for the event
     string emailAddress;
     # Indicates the access level granted to the group or user. 
-    # 
+    #
     # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     "VIEWER"|"EDITOR"|"EDITOR_SHARE"|"ADMIN" accessLevel?;
     # Id of the group that was added to the report's sharing list. (Specific to share to group actions)
@@ -5083,23 +5165,23 @@ public type DeleteGroupHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -5121,23 +5203,23 @@ public type ProofsGetAllProofsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -5163,23 +5245,23 @@ public type RowsAddToSheetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -5192,6 +5274,7 @@ public type RowsAddToSheetHeaders record {
 public type DurationObjectValue record {
     # Number of days
     float days?;
+    # Search result object type (attachment, dashboard, discussion, folder, report, row, sheet, summaryField, template, or workspace)
     "DURATION" objectType?;
 };
 
@@ -5245,23 +5328,23 @@ public type GetReportPublishHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -5281,21 +5364,33 @@ public type FormatTables record {
     string[] verticalAlign?;
     # The default setting is "none". Typically this is black text and a white background
     string[] color?;
+    # The dateFormat property
     string[] dateFormat?;
+    # The underline property
     string[] underline?;
+    # The bold property
     string[] bold?;
+    # The italic property
     string[] italic?;
+    # The fontFamily property
     FontFamily[] fontFamily?;
     # A format descriptor where each element describes the formats the Smartsheet Web app displays for format values that have not been set. Each value refers to an index of the following options
     string defaults?;
+    # The numberFormat property
     string[] numberFormat?;
     # The default setting is "default" which is equivalent to "left"
     string[] horizontalAlign?;
+    # The textWrap property
     string[] textWrap?;
+    # The currency property
     Currency[] currency?;
+    # The fontSize property
     string[] fontSize?;
+    # The strikethrough property
     string[] strikethrough?;
+    # Number of decimal
     string[] decimalCount?;
+    # The thousandsSeparator property
     string[] thousandsSeparator?;
 };
 
@@ -5321,6 +5416,7 @@ public type InlineResponse20069AllOf2 record {
 public type PredecessorList record {
     # List of references to rows on which the current row depends
     Predecessor[] predecessors?;
+    # Search result object type (attachment, dashboard, discussion, folder, report, row, sheet, summaryField, template, or workspace)
     "PREDECESSOR_LIST" objectType?;
 };
 
@@ -5332,26 +5428,26 @@ public type ListEventsQueries record {
     decimal managedPlanId?;
     # Indicates next set of events to return. Use value of
     # `nextStreamPosition` returned from the previous call.
-    # 
+    #
     # This parameter is required if `since` is not used
     string streamPosition?;
     # If `true`, dates are accepted and returned in Unix epoch time
     # (milliseconds since midnight on January 1, 1970 in UTC time).
-    # 
+    #
     # Default is `false`, which means ISO-8601 format
     boolean numericDates = false;
     # The latest time up to which events are included in the response. Events after this time are excluded.
-    # 
+    #
     # This parameter requires using the `since` parameter. 
-    # 
+    #
     # The date-time value is resolved to the nearest hour. The value is interpreted as ISO-8601 format, unless `numericDates` is specified (see details about `numericDates` below).
-    # 
+    #
     # Logic:
-    # 
+    #
     # - If `to` is a future time, the current time is used.
     # - If `to` equals the `since` time, an empty data value is returned.
     # - If `to` is before the `since` time, a validation error is returned.
-    # 
+    #
     # > **IMPORTANT:** This parameter is intended for use when backfilling data at client startup or recovery--don't use it for fine-grained, date-based queries
     string to?;
     # Maximum number of events to return as response to this call.
@@ -5360,13 +5456,13 @@ public type ListEventsQueries record {
     @constraint:Int {minValue: 1, maxValue: 10000}
     int:Signed32 maxCount = 1000;
     # The earliest time from which events are included in the response. Events before this time are excluded.
-    # 
+    #
     # This parameter is required if `streamPosition` is not used.
-    # 
+    #
     # The date-time value is resolved to the nearest hour. The value is interpreted as ISO-8601 format, unless `numericDates` is specified (see details about `numericDates` below).
-    # 
+    #
     # > **IMPORTANT:** To keep event responses manageable and prevent timeouts, also specify the `to` query parameter.
-    # 
+    #
     # > **IMPORTANT:** This parameter is intended for use when backfilling data at client startup or recovery--don't use it for fine-grained, date-based queries
     string since?;
 };
@@ -5379,6 +5475,7 @@ public type DeleteAssetShareHeaders record {
 };
 
 public type InlineResponse20022InlineResponse20022AllOf12 record {
+    # The result property
     ShareResponse[] result?;
 };
 
@@ -5388,23 +5485,23 @@ public type ColumnsAddToSheetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -5413,12 +5510,13 @@ public type ColumnsAddToSheetHeaders record {
     string contentType = "application/json";
 };
 
+# Columns of row. Only returned if the include query string parameter contains columns
 public type Columns Column[];
 
 # Represents the Queries record for the operation: get-workspace-metadata
 public type GetWorkspaceMetadataQueries record {
     # A comma-separated list of optional elements to include in the response:
-    #   * **source** - adds the Source object indicating which object this resource was created from, if any
+    # * **source** - adds the Source object indicating which object this resource was created from, if any
     "source" include?;
     # Allows COMMENTER access for inputs and return values. For backwards-compatibility, VIEWER is the default. For example, to see whether a user has COMMENTER access for a sheet, use accessApiLevel=1
     decimal accessApiLevel = 0;
@@ -5482,23 +5580,23 @@ public type ListCrosssheetReferencesHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -5540,6 +5638,7 @@ public type InlineResponse2006 record {
     *InlineResponse2006AllOf2;
 };
 
+# URL link for hyperl
 public type Hyperlink record {
     # If non-null, this hyperlink is a link to the report with this Id
     decimal reportId?;
@@ -5553,6 +5652,7 @@ public type Hyperlink record {
 
 # Attachment Object
 public type Attachment record {
+    # The date and time for when this request was originally created. Read-only
     Timestamp createdAt?;
     # Attachment sub type. Note--Folder type is for EGNYTE values and the rest are GOOGLE_DRIVE values
     "DOCUMENT"|"DRAWING"|"FOLDER"|"PDF"|"PRESENTATION"|"SPREADSHEET" attachmentSubType?;
@@ -5645,10 +5745,10 @@ public type SheetPublishRequest record {
     # If **true**, a rich version of the sheet is published with the ability to download row attachments and discussions
     ReadOnlyFullEnabled readOnlyFullEnabled?;
     # Indicates who can access the 'Read-Only Full' view of the published sheet:
-    #   * ALL - available to anyone who has the link.
-    #   * ORG - available only to members of the sheet owner's Smartsheet organization account.
-    #   * SHARED - available only to users shared to the item.
-    # 
+    # * ALL - available to anyone who has the link.
+    # * ORG - available only to members of the sheet owner's Smartsheet organization account.
+    # * SHARED - available only to users shared to the item.
+    #
     # Only returned in the response if **readOnlyFullEnabled = true**
     ReadOnlyFullAccessibleBy readOnlyFullAccessibleBy?;
     # If **true**, a lightweight version of the sheet is published without row attachments and discussions
@@ -5660,10 +5760,10 @@ public type SheetPublishRequest record {
     # Indicates which view the user has set for a read-only, default view of the published sheet. Must be one of the listed enum values
     ReadOnlyFullDefaultView readOnlyFullDefaultView?;
     # Indicates who can access the 'Edit by Anyone' view of the published sheet:
-    #   * ALL - available to anyone who has the link.
-    #   * ORG - available only to members of the sheet owner's Smartsheet organization account.
-    #   * SHARED - available only to users shared to the item.
-    # 
+    # * ALL - available to anyone who has the link.
+    # * ORG - available only to members of the sheet owner's Smartsheet organization account.
+    # * SHARED - available only to users shared to the item.
+    #
     # Only returned in the response if **readWriteEnabled = true**
     ReadWriteAccessibleBy readWriteAccessibleBy?;
     # **Deprecated** Indicates whether the left nav toolbar is displayed. The default, or **true**, is to display the toolbar. If **false**, hides the toolbar
@@ -5758,23 +5858,23 @@ public type DeleteSightShareHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -5818,6 +5918,7 @@ public type Duration record {
     decimal minutes?;
     # The number of days for this duration
     decimal days?;
+    # Search result object type (attachment, dashboard, discussion, folder, report, row, sheet, summaryField, template, or workspace)
     "DURATION" objectType?;
 };
 
@@ -5827,23 +5928,23 @@ public type GetAlternateEmailHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -5855,23 +5956,23 @@ public type GetReportsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -5883,23 +5984,23 @@ public type UpdateUserHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -5935,23 +6036,23 @@ public type DeactivateUserHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -6029,23 +6130,23 @@ public type ListFoldersHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -6062,23 +6163,23 @@ public type DiscussionGetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -6089,6 +6190,9 @@ public type Discussion record {
     Attachment[] commentAttachments?;
     # Array of comments in discussion. Only returned if the include query string parameter contains comments
     Comment[] comments?;
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel?;
     # `User` object containing `name` and `email` of the user who created the discussion
     MiniUser createdBy?;
@@ -6096,6 +6200,7 @@ public type Discussion record {
     boolean readOnly?;
     # Discussion Id
     decimal id?;
+    # The Timestamp property
     Timestamp lastCommentedAt?;
     # Title automatically created by duplicating the first 100 characters of top-level comment
     string title?;
@@ -6171,23 +6276,23 @@ public type UpdateReportShareHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -6201,28 +6306,29 @@ public type ColumnGetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
 };
 
+# The profileImage property
 public type ProfileImage record {
     # Unique image Id
     string imageId?;
@@ -6253,23 +6359,23 @@ public type AutomationruleDeleteHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -6282,6 +6388,7 @@ public type InlineResponse2001AllOf2 record {
 
 # Sheet to create from scratch using the specified columns
 public type SheetToCreate record {
+    # Columns of row. Only returned if the include query string parameter contains columns
     ColumnToCreateASheet[] columns?;
     # Sheet name
     Name name?;
@@ -6293,23 +6400,23 @@ public type ShareReportHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -6349,23 +6456,23 @@ public type DeleteFolderHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -6382,21 +6489,21 @@ public type InlineResponse20093 record {
 
 public type Schedule record {
     # The day within the month.
-    # 
+    #
     # Valid range is 1 to 28.
-    # 
+    #
     # This attribute is applicable to the following schedule type:
-    #  * **MONTHLY**
-    # 
+    # * **MONTHLY**
+    #
     # For more details, refer to the Table of Schedule Object’s Attributes below
     @constraint:Number {minValue: 1, maxValue: 31}
     decimal dayOfMonth?;
     # A string array consists of one or more of the following values:
     # * **DAY**, **WEEKDAY**, **WEEKEND**
     # * **SUNDAY**, **MONDAY**, **TUESDAY**, **WEDNESDAY**, **THURSDAY**, **FRIDAY**, **SATURDAY**
-    # 
+    #
     # The subset of values applicable to the schedule type are as followed:
-    # 
+    #
     # | Value         | Daily schedule | Weekly schedule | Monthly schedule |
     # |---------------|----------------|-----------------|------------------|
     # | **DAY**       |                |                 |       **✓**      |
@@ -6409,29 +6516,29 @@ public type Schedule record {
     # | **THURSDAY**  |                |      **✓**      |       **✓**      |
     # | **FRIDAY**    |                |      **✓**      |       **✓**      |
     # | **SATURDAY**  |                |      **✓**      |       **✓**      |
-    # 
+    #
     # For more details, refer to the Table of Schedule Object’s Attributes below
     ("DAY"|"WEEKDAY"|"WEEKEND"|"SUNDAY"|"MONDAY"|"TUESDAY"|"WEDNESDAY"|"THURSDAY"|"FRIDAY"|"SATURDAY")[] dayDescriptors?;
     # Must be one of the following values:
-    #   * **FIRST** or **LAST**
-    #   * **SECOND**, **THIRD**, or **FOURTH**
-    # 
+    # * **FIRST** or **LAST**
+    # * **SECOND**, **THIRD**, or **FOURTH**
+    #
     # This attribute is applicable to the following schedule type:
-    #   * **MONTHLY**
-    # 
-    #   For more details, refer to the Table of Schedule Object’s Attributes below
+    # * **MONTHLY**
+    #
+    # For more details, refer to the Table of Schedule Object’s Attributes below
     "FIRST"|"LAST"|"SECOND"|"THIRD"|"FOURTH" dayOrdinal?;
     Timestamp lastSentAt?;
     # Frequency on which the request is delivered. The unit is a function of the **type** attribute. For example,
     # for **MONTHLY** schedule, **repeatEvery=1** means every month.
-    # 
+    #
     # Valid range is 1 to 99.
-    # 
+    #
     # This attribute is applicable to the following schedule types: **DAILY**, **WEEKLY**, **MONTHLY**, or **YEARLY**.
     # For more details, refer to the Table of Schedule Object’s Attributes below
     @constraint:Number {minValue: 1, maxValue: 99}
     decimal repeatEvery?;
-    # Type of schedule
+    # Type of widget
     "ONCE"|"DAILY"|"WEEKLY"|"MONTHLY"|"YEARLY" 'type?;
     TimestampWriteable endAt?;
     Timestamp nextSendAt?;
@@ -6463,7 +6570,7 @@ public type ListCrosssheetReferencesQueries record {
 # Represents the Queries record for the operation: list-users
 public type ListUsersQueries record {
     # If the API request is submitted by a system administrator and when specified with a value of 'lastLogin', response includes a lastLogin attribute for each user that indicates the Last login date/time of the user.
-    # 
+    #
     # **Note** If the number of users included in the response is > 100, you must paginate your query to see the lastLogin attribute. For large responses, the lastLogin attribute is never included
     string include?;
     # You can optionally choose to receive and send dates/times in numeric format, as milliseconds since the UNIX epoch (midnight on January 1, 1970 in UTC time), using the query string parameter numericDates with a value of true. This query parameter works for any API request
@@ -6493,29 +6600,32 @@ public type ListUsersHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
 };
 
 public type WorkspaceListing record {
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel?;
     # Workspace name
     string name?;
@@ -6563,6 +6673,7 @@ public type WorkspaceRequestBackup record {
     "WORKSPACE" objectType?;
 };
 
+# URL to the small preview image for this template. Only applicable to non-blank public templates
 public type Image record {
     # Alternate text for the image
     string altText?;
@@ -6592,23 +6703,23 @@ public type CreateSheetInFolderHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -6619,9 +6730,10 @@ public type CreateSheetInFolderHeaders record {
 
 # Create group request
 public type GroupCreate1 record {
+    # List of Group Members
     GroupMembersAddArray members?;
     # **name** (required)
-    # 
+    #
     # Must be unique within the organization account
     string name?;
     # **description** (optional)
@@ -6661,23 +6773,23 @@ public type MoveFolderHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -6752,23 +6864,23 @@ public type ListAlternateEmailsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -6794,23 +6906,23 @@ public type SheetSendHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -6845,23 +6957,23 @@ public type UpdateWorkspaceHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -6875,23 +6987,23 @@ public type RemoveUserHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -6900,15 +7012,15 @@ public type RemoveUserHeaders record {
 # Represents the Queries record for the operation: copy-sheet
 public type CopySheetQueries record {
     # A comma-separated list of elements to copy:
-    #   * **attachments**
-    #   * **cellLinks** - includes cross-sheet references
-    #   * **data** - includes formatting
-    #   * **discussions** - includes comments
-    #   * **filters**
-    #   * **forms**
-    #   * **ruleRecipients** -- includes notification recipients, must also include rules when using this attribute
-    #   * **rules** -- includes notifications and workflow rules
-    #   * **shares** |
+    # * **attachments**
+    # * **cellLinks** - includes cross-sheet references
+    # * **data** - includes formatting
+    # * **discussions** - includes comments
+    # * **filters**
+    # * **forms**
+    # * **ruleRecipients** -- includes notification recipients, must also include rules when using this attribute
+    # * **rules** -- includes notifications and workflow rules
+    # * **shares** |
     # NOTE: Cell history is not copied, regardless of which include parameter values are specified
     "attachments"|"cellLinks"|"data"|"discussions"|"filters"|"forms"|"ruleRecipients"|"rules"|"shares" include?;
     # When specified with a value of **sheetHyperlinks**, excludes this category from the response
@@ -6920,7 +7032,7 @@ public type ListWorkspacesQueries record {
     # Allows COMMENTER access for inputs and return values. For backwards-compatibility, VIEWER is the default. For example, to see whether a user has COMMENTER access for a sheet, use accessApiLevel=1
     decimal accessApiLevel = 0;
     # Request query parameter used in ListWorkspaces endpoints that support token based pagination.
-    # 
+    #
     # The maximum amount of items to return in the response. The default and minimum are 100
     @constraint:Int {minValue: 100, maxValue: 1000}
     int:Signed32 maxItems = 100;
@@ -6932,30 +7044,30 @@ public type ListWorkspacesQueries record {
     string lastKey?;
     # **DEPRECATED - As early as the sunset date specified in this
     # [Changelog entry](/api/smartsheet/changelog#2025-08-04), this request parameter will no longer be supported.**
-    # 
+    #
     # The maximum number of items to return per page. Unless otherwise stated for a
     # specific endpoint, defaults to 100. If only page is specified, defaults to a
     # page size of 100. For reports, the default is 100 rows. If you need larger
     # sets of data from your report, returns a maximum of 10,000 rows per request
-    # 
+    #
     # # Deprecated
     @deprecated
     decimal pageSize = 100;
     # **DEPRECATED - As early as the sunset date specified in this 
     # [Changelog entry](/api/smartsheet/changelog#2025-08-04), this request parameter will no longer be supported.**
-    # 
+    #
     # If true, include all results, that is, do not paginate. Mutually exclusive with page and pageSize
     # (they are ignored if includeAll=true is specified)
-    # 
+    #
     # # Deprecated
     @deprecated
     boolean includeAll = false;
     # **DEPRECATED - As early as the sunset date specified in this
     # [Changelog entry](/api/smartsheet/changelog#2025-08-04), this request parameter will no longer be supported.**
-    # 
+    #
     # Which page to return. Defaults to 1 if not specified. If you specify a value
     # greater than the total number of pages, the last page of results is returned
-    # 
+    #
     # # Deprecated
     @deprecated
     decimal page = 1;
@@ -6967,23 +7079,23 @@ public type CopySheetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -7003,7 +7115,7 @@ public type AddColumns record {
     decimal id?;
     # Column title
     string title?;
-    # See [Column Types](/api/smartsheet/openapi/columns)
+    # Type of widget
     "ABSTRACT_DATETIME"|"CHECKBOX"|"CONTACT_LIST"|"DATE"|"DATETIME"|"DURATION"|"MULTI_CONTACT_LIST"|"MULTI_PICKLIST"|"PICKLIST"|"PREDECESSOR"|"TEXT_NUMBER" 'type?;
     # Indicates whether validation has been enabled for the column (value = **true**)
     boolean validation?;
@@ -7012,8 +7124,8 @@ public type AddColumns record {
 # Represents the Queries record for the operation: get-folder-children
 public type GetFolderChildrenQueries record {
     # A comma-separated list of optional elements to include in the response:
-    #   * **source** - adds the Source object indicating which object this resource was created from, if any
-    #   * **ownerInfo** Returns the user with owner permissions, or the user with admin permissions if there is no owner assigned. If no owner or admins are assigned, the Plan Asset Admin is returned. If no Plan Asset Admin is assigned, the System Admin is returned
+    # * **source** - adds the Source object indicating which object this resource was created from, if any
+    # * **ownerInfo** Returns the user with owner permissions, or the user with admin permissions if there is no owner assigned. If no owner or admins are assigned, the Plan Asset Admin is returned. If no Plan Asset Admin is assigned, the System Admin is returned
     "source"|"ownerInfo" include?;
     # Allows COMMENTER access for inputs and return values. For backwards-compatibility, VIEWER is the default. For example, to see whether a user has COMMENTER access for a sheet, use accessApiLevel=1
     decimal accessApiLevel = 0;
@@ -7031,6 +7143,7 @@ public type GetFolderChildrenQueries record {
 
 # A list of updated summary fields
 public type InlineResponse20065AllOf2 record {
+    # The result property
     SummaryField[] result?;
 };
 
@@ -7040,23 +7153,23 @@ public type AddSummaryFieldsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -7080,23 +7193,23 @@ public type GetFavoritesHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -7124,13 +7237,14 @@ public type Folder record {
     # URL that represents a direct link to the folder in Smartsheet
     string permalink?;
     # **Deprecated** Returned only if the user has marked the folder as a favorite in their "Home" tab (value = true)
-    # 
+    #
     # # Deprecated
     @deprecated
     boolean favorite?;
 };
 
 public type InlineResponse20013AllOf2 record {
+    # The result property
     GroupMember|GroupMember[] result?;
 };
 
@@ -7140,23 +7254,23 @@ public type CreateWorkspaceFolderHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -7171,23 +7285,23 @@ public type ListSummaryFieldsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -7201,6 +7315,9 @@ public type CreateSheetInFolderQueries record {
 };
 
 public type InlineResponse20015Data record {
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel?;
     # The report's name
     string name?;
@@ -7218,23 +7335,23 @@ public type UpdaterequestsDeleteHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -7263,23 +7380,23 @@ public type RowsSendHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -7294,23 +7411,23 @@ public type DeleteGroupMembersHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -7322,23 +7439,23 @@ public type ColumnUpdateColumnHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -7367,20 +7484,20 @@ public type RowGetQueries record {
     # Allows COMMENTER access for inputs and return values. For backwards-compatibility, VIEWER is the default. For example, to see whether a user has COMMENTER access for a sheet, use accessApiLevel=1
     decimal accessApiLevel = 0;
     # A comma-separated list of elements to include in the response.
-    # 
+    #
     # See [Row Include Flags](/api/smartsheet/openapi/rows).
-    # 
+    #
     # Also supports the **columns** include flag, which adds a columns array that specifies all of the columns for the sheet. This enables you to have the full context of the cells in the row.
-    # 
+    #
     # The **filters** include flag returns a **filteredOut** attribute indicating if the row should be displayed or hidden according to the sheet's filters
     "columns"|"filters" include?;
     # Specifies whether object data types, such as multi-contact data are returned in a backwards-compatible, text format in text/number columns.<br>  - Set `level=0` (default) to use text/number columns for multi-contact data and multi-picklist data.<br>  - Set `level=1` to use multiple-entry contact list columns for multi-contact data; multi-picklist data is returned in text/number columns.<br>  - Set `level=2` to use multiple-entry contact list columns for multi-contact data and use multiple-entry picklist columns for multi-picklist data
     int level = 0;
     # A comma-separated list of element types to exclude from the response:
-    #   * **filteredOutRows** - excludes filtered-out rows from response payload if a sheet filter is applied; includes total number of filtered rows
-    #   * **linkInFromCellDetails** - excludes the following attributes from the **cell.linkInFromCell** object: `columnId`, `rowId`, `status`
-    #   * **linksOutToCellsDetails** - excludes the following attributes from the **cell.linksOutToCells** array elements: `columnId`, `rowId`, `status`
-    #   * **nonexistentCells** - excludes empty cells
+    # * **filteredOutRows** - excludes filtered-out rows from response payload if a sheet filter is applied; includes total number of filtered rows
+    # * **linkInFromCellDetails** - excludes the following attributes from the **cell.linkInFromCell** object: `columnId`, `rowId`, `status`
+    # * **linksOutToCellsDetails** - excludes the following attributes from the **cell.linksOutToCells** array elements: `columnId`, `rowId`, `status`
+    # * **nonexistentCells** - excludes empty cells
     "filteredOutRows"|"linkInFromCellDetails"|"linksOutToCellsDetails"|"nonexistentCells" exclude?;
 };
 
@@ -7394,11 +7511,13 @@ public type GroupTransferOwnership record {
 };
 
 public type AddRowsObject record {
+    # The date and time for when this request was originally created. Read-only
     Timestamp createdAt?;
     # Indicates whether the row is expanded or collapsed
     boolean expanded?;
     # Cells objects
     CellObjectForRows[] cells?;
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp modifiedAt?;
     # Parent sheet Id
     decimal sheetId?;
@@ -7433,23 +7552,23 @@ public type AttachmentsListOnRowHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -7464,23 +7583,23 @@ public type GetReportHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -7504,23 +7623,23 @@ public type ListSearchSheetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -7547,6 +7666,9 @@ public type Template record {
     string largeImage?;
     # Indicates whether the template is blank. Only applicable to public templates
     boolean blank?;
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel?;
     # Type of global template
     string name?;
@@ -7556,7 +7678,7 @@ public type Template record {
     decimal id?;
     # Indicates whether the template is blank. Only applicable to public templates
     string[] categories?;
-    # Type of template. Only applicable to public templates
+    # Type of widget
     "report"|"sheet" 'type?;
     # Locale of the template. Only applicable to public templates
     "ar_AE"|"ar_BH"|"ar_DZ"|"ar_EG"|"ar_IQ"|"ar_JO"|"ar_KW"|"ar_LB"|"ar_LY"|"ar_MA"|"ar_OM"|"ar_QA"|"ar_SA"|"ar_SD"|"ar_SY"|"ar_TN"|"ar_YE"|"be_BY"|"bg_BG"|"ca_ES"|"cs_CZ"|"da_DK"|"de_AT"|"de_CH"|"de_DE"|"de_LU"|"el_CY"|"el_GR"|"en_AU"|"en_CA"|"en_GB"|"en_IE"|"en_IN"|"en_MT"|"en_NZ"|"en_PH"|"en_SG"|"en_US"|"en_ZA"|"es_AR"|"es_BO"|"es_CL"|"es_CO"|"es_CR"|"es_DO"|"es_EC"|"es_ES"|"es_GT"|"es_HN"|"es_MX"|"es_NI"|"es_PA"|"es_PE"|"es_PR"|"es_PY"|"es_SV"|"es_US"|"es_UY"|"es_VE"|"et_EE"|"fi_FI"|"fr_BE"|"fr_CA"|"fr_CH"|"fr_FR"|"fr_LU"|"ga_IE"|"hi_US"|"hr_HR"|"hu_HU"|"in_ID"|"is_IS"|"it_CH"|"it_IT"|"iw_IL"|"ja_JP"|"ko_KR"|"lt_LT"|"lv_LV"|"mk_MK"|"ms_MY"|"mt_MT"|"nl_BE"|"nl_NL"|"no_NO"|"pl_PL"|"pt_BR"|"pt_PT"|"ro_RO"|"ru_RU"|"sk_SK"|"sl_SI"|"sq_AL"|"sr_BA"|"sr_CS"|"sv_SE"|"th_US"|"tr_TR"|"uk_UA"|"vi_VN"|"zh_CN"|"zh_HK"|"zh_SG"|"zh_TW" locale?;
@@ -7567,15 +7689,15 @@ public type Template record {
 # Represents the Queries record for the operation: create-folder-folder
 public type CreateFolderFolderQueries record {
     # A comma-separated list of elements to copy:
-    #   * **attachments**
-    #   * **cellLinks** - includes cross-sheet references
-    #   * **data** - includes formatting
-    #   * **discussions** - includes comments
-    #   * **filters**
-    #   * **forms**
-    #   * **ruleRecipients** -- includes notification recipients, must also include rules when using this attribute
-    #   * **rules** -- includes notifications and workflow rules
-    #   * **shares** |
+    # * **attachments**
+    # * **cellLinks** - includes cross-sheet references
+    # * **data** - includes formatting
+    # * **discussions** - includes comments
+    # * **filters**
+    # * **forms**
+    # * **ruleRecipients** -- includes notification recipients, must also include rules when using this attribute
+    # * **rules** -- includes notifications and workflow rules
+    # * **shares** |
     # NOTE: Cell history is not copied, regardless of which include parameter values are specified
     "attachments"|"cellLinks"|"data"|"discussions"|"filters"|"forms"|"ruleRecipients"|"rules"|"shares" include?;
     # A comma-separated list of references to NOT re-map for the newly created folder
@@ -7625,23 +7747,23 @@ public type ProofsListRequestActionsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -7650,7 +7772,9 @@ public type ProofsListRequestActionsHeaders record {
 public type Cell record {
     # The format descriptor describing this cell's conditional format. Only returned if the include query string parameter contains **format** and this cell has a conditional format applied
     string conditionalFormat?;
+    # URL link for hyperl
     Hyperlink hyperlink?;
+    # URL to the small preview image for this template. Only applicable to non-blank public templates
     Image image?;
     # The Id of the column that the cell is located in
     decimal columnId?;
@@ -7675,6 +7799,7 @@ public type Cell record {
 };
 
 public type InlineResponse20057AllOf2 record {
+    # The result property
     UpdateRowsObject[] result?;
 };
 
@@ -7688,6 +7813,7 @@ public type UserProfileImageResponse record {
     string firstName?;
     # User's last name.
     string lastName?;
+    # The profileImage property
     ProfileImage profileImage?;
     # User Id.
     decimal id?;
@@ -7702,23 +7828,23 @@ public type GetReportsQueries record {
 # Represents the Queries record for the operation: remove-user
 public type RemoveUserQueries record {
     # **If you're removing the user from your organization**, set this to `true` to remove the user's access to all assets in your organization and plan.
-    # 
+    #
     # **If you're removing the user from your plan**, this parameter is ignored and the user's access to all assets in your organization and plan is removed automatically
     boolean removeFromSharing = false;
     # **If you're removing the user from your organization** and you want to transfer ownership of all the removed user's assets and groups to a qualified user\*, set this parameter to `true` and set the `transferTo` parameter to the ID of the qualified user. The transfer depends on setting the `transferTo` parameter.
-    # 
+    #
     # **If you're removing the user from your plan**, this parameter is ignored.
-    # 
+    #
     # **Warning:** If your asset transfer size exceeds 38k, the transfer fails with a `400` error that prompts you to contact Support for guidance.
-    # 
+    #
     # \*The receiving user must be a <a href="https://help.smartsheet.com/articles/520100-user-types" target="_blank" rel="noopener noreferrer">Group Admin</a> of the group(s) to be transferred
     boolean transferSheets = false;
     # Set this to the ID of a qualified user\* to receive ownership of all groups the removed user owns.
-    # 
+    #
     # **If you're removing the user from your organization** and you set the `transferSheets` parameter to `true`, the operation additionally transfers ownership of all the removed user's assets to the assigned user.
-    # 
+    #
     # **If you're removing the user from your plan** and you don't set this parameter, the operation transfers group ownership to the respective main contact of each group's organization.
-    # 
+    #
     # \*The receiving user must be a <a href="https://help.smartsheet.com/articles/520100-user-types" target="_blank" rel="noopener noreferrer">Group Admin</a> of the groups
     int transferTo?;
 };
@@ -7738,23 +7864,23 @@ public type ShareWorkspaceHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -7766,23 +7892,23 @@ public type DeleteWorkspaceShareHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -7814,30 +7940,30 @@ public type TokensDeleteHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
 };
 
 # Container object for additional event-specific properties. Properties depend upon the event type, but all events include an `emailAddress` property, representing the user responsible for the event. 
-# 
+#
 # See [Event types](/api/smartsheet/event-types) for event details, including event-specific `additionalDetails` properties and example event response objects
 public type EventAdditionalDetails record {
     # Email address of the user responsible for the event
@@ -7867,6 +7993,7 @@ public type ContactObjectValue record {
     string name?;
     # Email address of the Contact
     string email?;
+    # Search result object type (attachment, dashboard, discussion, folder, report, row, sheet, summaryField, template, or workspace)
     "CONTACT" objectType?;
 };
 
@@ -7876,6 +8003,7 @@ public type Proof record {
     MiniUser lastUpdatedBy?;
     # Array of Attachment objects. Only returned if the include query string parameter contains attachments
     Attachment[] attachments?;
+    # The lastUpdatedAt property
     Timestamp lastUpdatedAt?;
     # File type for the proof version
     "DOCUMENT"|"IMAGE"|"MIXED"|"NONE"|"VIDEO" proofType?;
@@ -7896,10 +8024,10 @@ public type Proof record {
 };
 
 # Indicates who can access the 'Read-Only Full' view of the published sheet:
-#   * ALL - available to anyone who has the link.
-#   * ORG - available only to members of the sheet owner's Smartsheet organization account.
-#   * SHARED - available only to users shared to the item.
-# 
+# * ALL - available to anyone who has the link.
+# * ORG - available only to members of the sheet owner's Smartsheet organization account.
+# * SHARED - available only to users shared to the item.
+#
 # Only returned in the response if **readOnlyFullEnabled = true**
 public type ReadOnlyFullAccessibleBy "ALL"|"ORG"|"SHARED";
 
@@ -7929,23 +8057,23 @@ public type ProofsCreateVersionHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -7990,6 +8118,7 @@ public type UserProfile record {
     string role?;
     # Indicates whether the user is a system admin (can manage user accounts and organization account)
     boolean admin?;
+    # The profileImage property
     ProfileImage profileImage?;
     # Current user's locale (see [ServerInfo](/api/smartsheet/openapi/serverinfo/serverinfo))
     string locale?;
@@ -8021,7 +8150,7 @@ public type UserProfile record {
     # User's work phone number
     string workPhone?;
     # **SUNSET** - The `sheetCount` attribute now holds the value `-1` and is included only if the retrieved user's `status` is `ACTIVE`
-    # 
+    #
     # # Deprecated
     @constraint:Number {minValue: -1, maxValue: -1}
     @deprecated
@@ -8047,23 +8176,23 @@ public type GetSheetVersionHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -8075,28 +8204,29 @@ public type AddGroupHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
 };
 
+# The WebhookStats property
 public type WebhookStats record {
     # The number of retries the webhook had performed as of the last callback attempt
     decimal lastCallbackAttemptRetryCount?;
@@ -8135,23 +8265,23 @@ public type CreateFolderFolderHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -8164,7 +8294,7 @@ public type ReportAddShareMemberAdditionalDetails record {
     # Email address of the user responsible for the event
     string emailAddress;
     # Indicates the access level granted to the user. 
-    # 
+    #
     # Note that this access level represents the access level that has been granted to the user via group membership; it is not the user's effective access level for the report
     "VIEWER"|"EDITOR"|"EDITOR_SHARE"|"ADMIN" accessLevel?;
     # Id of the group the user was added to
@@ -8197,6 +8327,7 @@ public type UserRemoveFromAccount record {
 };
 
 public type Comment record {
+    # The date and time for when this request was originally created. Read-only
     Timestamp createdAt?;
     # Array of attachments on comments
     Attachment[] attachments?;
@@ -8204,6 +8335,7 @@ public type Comment record {
     MiniUser createdBy?;
     # Discussion Id of discussion that contains comment
     decimal discussionId?;
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp modifiedAt?;
     # Comment Id
     decimal id?;
@@ -8220,7 +8352,7 @@ public type GetColumn record {
     decimal id?;
     # Column title
     string title?;
-    # See [Column Types](/api/smartsheet/openapi/columns)
+    # Type of widget
     "ABSTRACT_DATETIME"|"CHECKBOX"|"CONTACT_LIST"|"DATE"|"DATETIME"|"DURATION"|"MULTI_CONTACT_LIST"|"MULTI_PICKLIST"|"PICKLIST"|"PREDECESSOR"|"TEXT_NUMBER" 'type?;
     # Indicates whether validation has been enabled for the column (value = **true**)
     boolean validation?;
@@ -8241,23 +8373,23 @@ public type ProofsCreateDiscussionHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -8291,23 +8423,23 @@ public type ListWorkspaceSharesHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -8319,23 +8451,23 @@ public type CopySightHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -8398,6 +8530,9 @@ public type Workspace record {
     Folder[] folders?;
     # Dashboards contained in the workspace
     DashboardListing[] sights?;
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel?;
     # Workspace name
     string name?;
@@ -8430,7 +8565,7 @@ public type ContainerDestinationForCopy record {
     # Name of the newly created object (when copying a dashboard, folder, sheet, or workspace)
     string newName?;
     # Type of destination container.
-    # 
+    #
     # The `"home"` enum is **Deprecated** since March 25, 2025, and will be removed
     "folder"|"home"|"workspace"? destinationType?;
     # The ID of the destination container
@@ -8440,8 +8575,8 @@ public type ContainerDestinationForCopy record {
 # Represents the Queries record for the operation: discussions-list
 public type DiscussionsListQueries record {
     # A comma-separated list of optional elements to include in the response:
-    #   * **attachments** - effective only if comments is present, otherwise ignored
-    #   * **comments** - include all comments in threads
+    # * **attachments** - effective only if comments is present, otherwise ignored
+    # * **comments** - include all comments in threads
     "attachments"|"comments" include?;
     # The maximum number of items to return per page. Unless otherwise stated for a specific endpoint, defaults to 100. If only page is specified, defaults to a page size of 100. For reports, the default is 100 rows. If you need larger sets of data from your report, returns a maximum of 10,000 rows per request
     decimal pageSize = 100;
@@ -8466,23 +8601,23 @@ public type UpdateFolderHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -8551,11 +8686,11 @@ public type GetWorkspaceQueries record {
     # Allows COMMENTER access for inputs and return values. For backwards-compatibility, VIEWER is the default. For example, to see whether a user has COMMENTER access for a sheet, use accessApiLevel=1
     decimal accessApiLevel = 0;
     # A comma-separated list of optional elements to include in the response:
-    #   * **source** - adds the Source object indicating which object the folder was created from, if any
-    #   * **distributionLink**
-    #   * **ownerInfo** Returns the user with owner permissions, or the user with admin permissions if there is no owner assigned. If no owner or admins are assigned, the Plan Asset Admin is returned. If no Plan Asset Admin is assigned, the System Admin is returned.
-    #   * **sheetVersion**
-    #   * **permalinks**
+    # * **source** - adds the Source object indicating which object the folder was created from, if any
+    # * **distributionLink**
+    # * **ownerInfo** Returns the user with owner permissions, or the user with admin permissions if there is no owner assigned. If no owner or admins are assigned, the Plan Asset Admin is returned. If no Plan Asset Admin is assigned, the System Admin is returned.
+    # * **sheetVersion**
+    # * **permalinks**
     "source"|"distributionLink"|"ownerInfo"|"sheetVersion" include?;
     # If set to `true`, the workspace's entire hierarchy of items and folders is returned
     boolean loadAll = false;
@@ -8582,23 +8717,23 @@ public type GetWorkspaceHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -8628,7 +8763,9 @@ public type SheetRequestBackup record {
 
 # MiniUser Object
 public type MiniUser record {
+    # Group member's full name
     string name?;
+    # The primary email address of a user to share to. Must be provided if `groupId` is not provided
     string email?;
 };
 
@@ -8636,6 +8773,7 @@ public type MiniUser record {
 public type CheckboxObjectValue record {
     # true if checked; false otherwise
     boolean value?;
+    # Search result object type (attachment, dashboard, discussion, folder, report, row, sheet, summaryField, template, or workspace)
     "CHECKBOX" objectType?;
 };
 
@@ -8663,23 +8801,23 @@ public type AddCrosssheetReferenceHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -8696,23 +8834,23 @@ public type UpdateSightShareHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -8725,11 +8863,7 @@ public type Predecessor record {
     boolean inCriticalPath?;
     # True if the row referenced by rowId is not a valid row in this sheet, or there is a circular reference (displayed in the Smartsheet app as "#REF") Omitted if false
     boolean invalid?;
-    # Type of the predecessor:
-    #  * FF (Finish-to-Finish) - finish at the same time the predecessor finishes.
-    #  * FS (Finish-to-Start) - start after the predecessor finishes.
-    #  * SF (Start-to-Finish) - finish before the predecessor starts.
-    #  * SS (Start-to-Start) - start at the same time the predecessor starts
+    # Type of widget
     "FF"|"FS"|"SF"|"SS" 'type?;
     # The row number of the predecessor row. Omitted if invalid is true
     decimal rowNumber?;
@@ -8743,23 +8877,23 @@ public type GetGroupHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -8780,23 +8914,23 @@ public type CreateWebhookHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -8811,23 +8945,23 @@ public type DeleteWorkspaceHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -8839,23 +8973,23 @@ public type ListReportSharesHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -8881,23 +9015,23 @@ public type RowDiscussionsCreateHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -8924,23 +9058,23 @@ public type DeleteFavoritesByTypeAndIdHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -8987,23 +9121,23 @@ public type ListSearchHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9038,15 +9172,15 @@ public type SheetCopyRow record {
 public type GroupIdMembersBody GroupMember|GroupsgroupIdmembersOneOf2;
 
 # The base object for Event Reporting events. 
-# 
+#
 # > **Note:** Event Reporting is a premium add-on available for Enterprise and Advanced Work Management plans. For details on the Event Reporting add-on, please contact our <a href="https://www.smartsheet.com/contact/sales" target="_blank" rel="noopener noreferrer">Sales Team</a>.
-# 
+#
 # All [event types](/api/smartsheet/event-types) include the Event properties and override the following properties:
-# 
+#
 # - `objectType` (string)
 # - `action` (string)
 # - `additionalDetails` (object)
-# 
+#
 # See [Event types](/api/smartsheet/event-types) for event descriptions and example event response objects
 public type Event record {
     # Unique event identifier
@@ -9058,7 +9192,7 @@ public type Event record {
     # time)
     string accessTokenName?;
     # The action applied to the specified object, such as CREATE, UPDATE, or DELETE.
-    # 
+    #
     # See [Event types](/api/smartsheet/event-types) for actions associated with each event object type
     string action?;
     # User whose authentication credential is embedded in the request that
@@ -9071,7 +9205,7 @@ public type Event record {
     # Identifies the client or user agent used to initiate the action
     "WEB_APP"|"MOBILE_IOS"|"MOBILE_ANDROID"|"API_UNDEFINED_APP"|"API_INTEGRATED_APP"|"API_ODBC_DRIVER" 'source?;
     # Container object for additional event-specific properties. Properties depend upon the event type, but all events include an `emailAddress` property, representing the user responsible for the event. 
-    # 
+    #
     # See [Event types](/api/smartsheet/event-types) for event details, including event-specific `additionalDetails` properties and example event response objects
     EventAdditionalDetails additionalDetails?;
     # User assumed as the one who initiated the event. Usually the userId
@@ -9083,7 +9217,7 @@ public type Event record {
     # The identifier of the object impacted by the event
     string objectId?;
     # The type of Smartsheet resource object impacted by the event.
-    # 
+    #
     # See [Event types](/api/smartsheet/event-types) for all the event object types
     string objectType?;
     # Date and time of the event. Defaults to ISO-8601 format. See dates and
@@ -9103,6 +9237,7 @@ public type FormActivateAdditionalDetails record {
 public type MultiPicklistObjectValue record {
     # List of strings to choose from
     string[] values?;
+    # Search result object type (attachment, dashboard, discussion, folder, report, row, sheet, summaryField, template, or workspace)
     "MULTI_PICKLIST" objectType?;
 };
 
@@ -9126,7 +9261,7 @@ public type DashboardAddShareAdditionalDetails record {
     # Email address of the user responsible for the event
     string emailAddress;
     # Indicates the access level granted to the user. 
-    # 
+    #
     # Note that this access level represents the access level that has been granted to the user via group membership; it is not the user's effective access level for the dashboard
     "VIEWER"|"EDITOR"|"EDITOR_SHARE"|"ADMIN" accessLevel?;
     # Id of the group the user was added to
@@ -9149,7 +9284,7 @@ public type ListOrgSheetsQueries record {
 # Represents the Queries record for the operation: get-contact
 public type GetContactQueries record {
     # A comma-separated list of optional elements to include in the response:
-    #   * **profileImage**
+    # * **profileImage**
     "profileImage" include?;
 };
 
@@ -9177,23 +9312,23 @@ public type UpdateSheetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9263,23 +9398,23 @@ public type ListSummaryFieldsPaginatedHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9294,23 +9429,23 @@ public type SendReportViaEmailHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9328,11 +9463,13 @@ public type ShareSightQueries record {
 };
 
 public type GetRowObject record {
+    # The date and time for when this request was originally created. Read-only
     Timestamp createdAt?;
     # Indicates whether the row is expanded or collapsed
     boolean expanded?;
     # Cells objects
     CellObjectForRows[] cells?;
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp modifiedAt?;
     # Parent sheet Id
     decimal sheetId?;
@@ -9355,23 +9492,23 @@ public type CellHistoryGetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9383,23 +9520,23 @@ public type ImportSheetIntoFolderHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9436,6 +9573,7 @@ public type ImageUrl record {
 };
 
 public type InlineResponse20017AllOf2 record {
+    # The result property
     Share[] result?;
 };
 
@@ -9445,23 +9583,23 @@ public type MoveSheetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9476,23 +9614,23 @@ public type GetWorkspaceFoldersHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9506,23 +9644,23 @@ public type ProofsGetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9532,42 +9670,42 @@ public type IndexResultWorkspaces record {
     # **DEPRECATED - As early as the sunset date specified in this 
     # [Changelog entry](/api/smartsheet/changelog#2025-08-04), this response property will not be part 
     # of the response.**
-    # 
+    #
     # The current page in the full result set that the data array represents.
     # NOTE when a page number greater than totalPages is requested, the last
     # page is instead returned
-    # 
+    #
     # # Deprecated
     @deprecated
     decimal pageNumber?;
     # **DEPRECATED - As early as the sunset date specified in this 
     # [Changelog entry](/api/smartsheet/changelog#2025-08-04), this response property will not be part 
     # of the response.**
-    # 
+    #
     # The total number of pages in the full result set. Only present when
     # using page-based pagination
-    # 
+    #
     # # Deprecated
     @deprecated
     decimal totalPages?;
     # **DEPRECATED - As early as the sunset date specified in this 
     # [Changelog entry](/api/smartsheet/changelog#2025-08-04), this response property will not be part 
     # of the response.**
-    # 
+    #
     # The number of items in a page. Omitted if there is no limit to page size
     # (and hence, all results are included). Unless otherwise specified, this
     # defaults to 100 for most endpoints. Only present when using page-based pagination
-    # 
+    #
     # # Deprecated
     @deprecated
     decimal? pageSize?;
     # **DEPRECATED - As early as the sunset date specified in this 
     # [Changelog entry](/api/smartsheet/changelog#2025-08-04), this response property will not be part 
     # of the response.**
-    # 
+    #
     # The total number of items in the full result set. Only present when
     # using page-based pagination
-    # 
+    #
     # # Deprecated
     @deprecated
     decimal totalCount?;
@@ -9579,23 +9717,23 @@ public type UpdateSummaryFieldsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9626,23 +9764,23 @@ public type DiscussionsCreateHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9669,23 +9807,23 @@ public type ListGroupsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9693,6 +9831,7 @@ public type ListGroupsHeaders record {
 
 # A list of created summary fields
 public type InlineResponse20066AllOf2 record {
+    # The result property
     SummaryField[] result?;
 };
 
@@ -9711,23 +9850,23 @@ public type ListFilteredEventsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9739,6 +9878,9 @@ public type ListFilteredEventsHeaders record {
 };
 
 public type ComponentsSchemasSheet record {
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel?;
     # Sheet name
     Name name?;
@@ -9782,23 +9924,23 @@ public type CommentGetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9827,23 +9969,23 @@ public type UpdateWorkspaceShareHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9855,23 +9997,23 @@ public type UpdateWebhookHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9917,23 +10059,23 @@ public type ProofsUpdateHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -9962,7 +10104,7 @@ public type ListSearchQueries record {
     # Text with which to perform the search. Enclose in double-quotes for an exact search
     string query;
     # **Deprecated** When specified with a value of **personalWorkspace**, limits the response to only those items in the user's workspaces
-    # 
+    #
     # # Deprecated
     @deprecated
     string location = "";
@@ -9988,23 +10130,23 @@ public type RowGetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -10018,6 +10160,7 @@ public type ReportExportAdditionalDetails record {
 };
 
 public type InlineResponse20018AllOf2 record {
+    # The result property
     Share|Share[] result?;
 };
 
@@ -10059,23 +10202,23 @@ public type DeleteSheetShareHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -10087,23 +10230,23 @@ public type CreateHomeFolderHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -10138,7 +10281,7 @@ public type WorkspaceAddShareMemberAdditionalDetails record {
     # Email address of the user responsible for the event
     string emailAddress;
     # Indicates the access level granted to the user. 
-    # 
+    #
     # Note that this access level represents the access level that has been granted to the user via group membership; it is not the user's effective access level for the workspace
     "VIEWER"|"EDITOR"|"EDITOR_SHARE"|"ADMIN" accessLevel?;
     # Id of the group the user was added to
@@ -10155,23 +10298,23 @@ public type ListImageUrlsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -10192,23 +10335,23 @@ public type AttachmentsGetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -10220,23 +10363,23 @@ public type RowAttachmentsAttachFileHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -10266,23 +10409,23 @@ public type ListContactsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -10342,7 +10485,9 @@ public type InlineResponse20029 Attachment;
 
 # SummaryField object to create
 public type SummaryFieldCreateRequest record {
+    # URL link for hyperl
     Hyperlink hyperlink?;
+    # URL to the small preview image for this template. Only applicable to non-blank public templates
     Image image?;
     # When applicable for PICKLIST column type
     PropertiesSymbol symbol?;
@@ -10356,6 +10501,7 @@ public type SummaryFieldCreateRequest record {
     ObjectValue objectValue?;
     # Arbitrary name, must be unique within summary
     PropertiesTitle title?;
+    # Type of widget
     PropertiesType 'type?;
     # When applicable for PICKLIST column type. Array of the options available for the field
     PropertiesOptions options?;
@@ -10377,7 +10523,7 @@ public type WorkspaceAddShareAdditionalDetails record {
     # Email address of the user responsible for the event
     string emailAddress;
     # Indicates the access level granted to the group or user. 
-    # 
+    #
     # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the workspace
     "VIEWER"|"EDITOR"|"EDITOR_SHARE"|"ADMIN" accessLevel?;
     # Id of the group that was added to the workspace's sharing list. (Specific to share to group actions)
@@ -10399,18 +10545,18 @@ public type InlineResponse20085AllOf1 record {
     # page is instead returned
     decimal pageNumber?;
     # **DEPRECATED - As early as the sunset date specified in this [Changelog entry](/api/smartsheet/changelog#2025-08-04), this response property value will be `-1`.** See the [Changelog entry](/api/smartsheet/changelog#2025-08-04) for migration instructions and details.
-    # 
+    #
     # The total number of pages in the full result set
-    # 
+    #
     # # Deprecated
     @deprecated
     decimal totalPages?;
     # The number of items in a page. Omitted if there is no limit to page size (and hence, all results are included). Unless otherwise specified, this defaults to 100 for most endpoints
     decimal? pageSize?;
     # **DEPRECATED - As early as the sunset date specified in this [Changelog entry](/api/smartsheet/changelog#2025-08-04), this response property value will be `-1`.** See the [Changelog entry](/api/smartsheet/changelog#2025-08-04) for migration instructions and details.
-    # 
+    #
     # The total number of items in the full result set
-    # 
+    #
     # # Deprecated
     @deprecated
     decimal totalCount?;
@@ -10419,8 +10565,8 @@ public type InlineResponse20085AllOf1 record {
 # Represents the Queries record for the operation: cellHistory-get
 public type CellHistoryGetQueries record {
     # A comma-separated list of elements to copy:
-    #   * **columnType** - includes the columnType attribute for each Cell object
-    #   * **objectValue** - when used in combination with a level query parameter, includes the email addresses for a multi-contact cell
+    # * **columnType** - includes the columnType attribute for each Cell object
+    # * **objectValue** - when used in combination with a level query parameter, includes the email addresses for a multi-contact cell
     "columnType"|"objectValue" include?;
     # Specifies whether object data types, such as multi-contact data are returned in a backwards-compatible, text format in text/number columns.<br>  - Set `level=0` (default) to use text/number columns for multi-contact data and multi-picklist data.<br>  - Set `level=1` to use multiple-entry contact list columns for multi-contact data; multi-picklist data is returned in text/number columns.<br>  - Set `level=2` to use multiple-entry contact list columns for multi-contact data and use multiple-entry picklist columns for multi-picklist data
     int level = 0;
@@ -10461,23 +10607,23 @@ public type UpdaterequestsUpdateHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -10492,23 +10638,23 @@ public type CreateSheetInSheetsFolderHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -10539,23 +10685,23 @@ public type ListWorkspacesHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -10614,23 +10760,23 @@ public type TemplatesListPublicHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -10691,23 +10837,23 @@ public type PromoteAlternateEmailHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -10719,23 +10865,23 @@ public type ListOrgSheetsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -10756,23 +10902,23 @@ public type ImportSheetIntoSheetsFolderHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -10801,8 +10947,13 @@ public type InlineResponse20040 record {
 };
 
 public type SchemasSheet record {
+    # The date and time for when this request was originally created. Read-only
     Timestamp createdAt?;
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel?;
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp modifiedAt?;
     # Sheet name
     Name name?;
@@ -10863,6 +11014,7 @@ public type WorkspaceRemoveShare record {
 };
 
 public type InlineResponse20019AllOf2 record {
+    # The result property
     Share[] result?;
 };
 
@@ -10872,23 +11024,23 @@ public type ProofsAttachToProofHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -10914,23 +11066,23 @@ public type HomeListFoldersHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -11022,7 +11174,7 @@ public type InlineResponse20059 record {
 # Represents the Queries record for the operation: update-asset-share
 public type UpdateAssetShareQueries record {
     # The id of the asset. Used in combination with assetType to determine the asset.
-    # 
+    #
     # Depending on the asset, this may be a numeric or string value
     string assetId;
     # The type of the asset. Used in combination with assetId to determine the asset
@@ -11077,23 +11229,23 @@ public type UpdateUserProfileImageHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -11108,23 +11260,23 @@ public type CommentDeleteHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -11149,6 +11301,7 @@ public type WorkspaceCreateRecurringBackup record {
 };
 
 public type InlineResponse20034AllOf2 record {
+    # The result property
     AddColumns[] result?;
 };
 
@@ -11235,23 +11388,23 @@ public type DeleteSheetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -11265,23 +11418,23 @@ public type GetUserHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -11314,20 +11467,23 @@ public type WorkspaceRename record {
 };
 
 public type ShareResponse record {
+    # Indicates the access level granted to the group or user. 
+    #
+    # Note that this access level represents the access level granted by this specific sharing action; it is not the group or user's effective access level for the report
     AccessLevel accessLevel;
     # Group Id if the share is a group share
     decimal groupId?;
     # The scope of this share. One of the following values:
-    #   * **ITEM**: an item-level share (that is, the specific object to which the share applies is shared with
-    #     the user or group).
-    #   * **WORKSPACE**: a workspace-level share (that is, the workspace that contains the asset to which the
-    #     share applies is shared with the user or group)
+    # * **ITEM**: an item-level share (that is, the specific object to which the share applies is shared with
+    # the user or group).
+    # * **WORKSPACE**: a workspace-level share (that is, the workspace that contains the asset to which the
+    # share applies is shared with the user or group)
     "ITEM"|"WORKSPACE" scope;
     # If present, the name of the user or group to which the asset is shared
     string name?;
     # The id of the share
     string id;
-    # The type of this share. One of the following values: GROUP or USER
+    # Type of widget
     string 'type;
     # User Id if the share is a user share
     decimal userId?;
@@ -11353,7 +11509,7 @@ public type UpdateColumn record {
     decimal id?;
     # Column title
     string title?;
-    # See [Column Types](/api/smartsheet/openapi/columns)
+    # Type of widget
     "ABSTRACT_DATETIME"|"CHECKBOX"|"CONTACT_LIST"|"DATE"|"DATETIME"|"DURATION"|"MULTI_CONTACT_LIST"|"MULTI_PICKLIST"|"PICKLIST"|"PREDECESSOR"|"TEXT_NUMBER" 'type?;
     # Indicates whether validation has been enabled for the column (value = **true**)
     boolean validation?;
@@ -11370,7 +11526,7 @@ public type ShareAssetQueries record {
     # Either true or false to indicate whether to notify the user by email. Default is false. If true, limit is 1000 emails
     boolean sendEmail = false;
     # The id of the asset. Used in combination with assetType to determine the asset.
-    # 
+    #
     # Depending on the asset, this may be a numeric or string value
     string assetId;
     # The type of the asset. Used in combination with assetId to determine the asset
@@ -11408,6 +11564,7 @@ public type ShareAssetHeaders record {
 };
 
 public type Favorite record {
+    # Type of widget
     "folder"|"report"|"sheet"|"sight"|"template"|"workspace" 'type?;
     # The Id of the favorited item. If type is template, only private sheet-type template Id is allowed
     decimal objectId?;
@@ -11415,7 +11572,9 @@ public type Favorite record {
 
 # SummaryField object to update
 public type SummaryFieldUpdateRequest record {
+    # URL link for hyperl
     Hyperlink hyperlink?;
+    # URL to the small preview image for this template. Only applicable to non-blank public templates
     Image image?;
     # When applicable for PICKLIST column type
     PropertiesSymbol symbol?;
@@ -11429,6 +11588,7 @@ public type SummaryFieldUpdateRequest record {
     ObjectValue objectValue?;
     # Arbitrary name, must be unique within summary
     PropertiesTitle title?;
+    # Type of widget
     PropertiesType 'type?;
     # When applicable for PICKLIST column type. Array of the options available for the field
     PropertiesOptions options?;
@@ -11448,23 +11608,23 @@ public type ShareSightGetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -11480,6 +11640,7 @@ public type User record {
     string customWelcomeScreenViewed?;
     # Indicates whether the user is a system admin (can manage user accounts and organization account)
     boolean admin = false;
+    # The profileImage property
     ProfileImage profileImage?;
     # User's first name
     string firstName?;
@@ -11492,7 +11653,7 @@ public type User record {
     # User Id
     decimal id?;
     # **SUNSET** - The `sheetCount` attribute now holds the value `-1` and is included only if the retrieved user's `status` is `ACTIVE`
-    # 
+    #
     # # Deprecated
     @constraint:Number {minValue: -1, maxValue: -1}
     @deprecated
@@ -11509,6 +11670,7 @@ public type User record {
 public type DatetimeObjectValue record {
     # Datetime, in the **date-time** format defined by <a href="https://tools.ietf.org/html/rfc3339#section-5.6" target="_blank" rel="noopener noreferrer">RFC 3339, section 5.6</a>
     string value?;
+    # Search result object type (attachment, dashboard, discussion, folder, report, row, sheet, summaryField, template, or workspace)
     "DATETIME" objectType?;
 };
 
@@ -11533,7 +11695,9 @@ public type PropertiesTitle string;
 
 # The metadata of a Workspace
 public type WorkspaceMetadata record {
+    # The date and time for when this request was originally created. Read-only
     Timestamp2 createdAt;
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp2 modifiedAt;
     # Workspace name
     string name;
@@ -11553,23 +11717,23 @@ public type AddImageSummaryFieldHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -11589,7 +11753,7 @@ public type AddImageSummaryFieldHeaders record {
 public type Source record {
     # The Id of the dashboard, report, sheet, or template from which the enclosing dashboard, report, sheet, or template was created
     decimal id?;
-    # **report**, **sheet**, **sight** (aka dashboard), or **template**
+    # Type of widget
     string 'type?;
 };
 
@@ -11599,23 +11763,23 @@ public type ProofsGetVersionsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -11659,7 +11823,7 @@ public type Column record {
     decimal index?;
     # Column title
     string title?;
-    # See [Column Types](/api/smartsheet/openapi/columns)
+    # Type of widget
     "ABSTRACT_DATETIME"|"CHECKBOX"|"CONTACT_LIST"|"DATE"|"DATETIME"|"DURATION"|"MULTI_CONTACT_LIST"|"MULTI_PICKLIST"|"PICKLIST"|"PREDECESSOR"|"TEXT_NUMBER" 'type?;
     # * `0`: CONTACT_LIST, PICKLIST, or TEXT_NUMBER.
     # * `1`: MULTI_CONTACT_LIST.
@@ -11695,23 +11859,23 @@ public type DiscussionsListHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -11720,13 +11884,13 @@ public type DiscussionsListHeaders record {
 # Updates group properties, including name, description, and owner
 public type GroupUpdate1 record {
     # name (Optional)
-    # 
+    #
     # Must be unique within the organization account
     string name?;
     # Description (optional)
     string description?;
     # ownerId (optional)
-    # 
+    #
     # Id of an admin user to whom the group ownership is transferred
     decimal ownerId?;
 };
@@ -11734,10 +11898,10 @@ public type GroupUpdate1 record {
 # Describes the current user's editing permissions for a specific sheet
 public type SheetUserPermissions record {
     # One of:
-    #   * ADMIN: full control over fields.
-    #   * READ_DELETE: sheet is owned by an individual account that doesn't have summary capabilities. If a summary exists, the only possible operations are GET and DELETE fields.
-    #   * READ_ONLY.
-    #   * READ_WRITE: can edit values of existing fields, but not create or delete fields, nor modify field type
+    # * ADMIN: full control over fields.
+    # * READ_DELETE: sheet is owned by an individual account that doesn't have summary capabilities. If a summary exists, the only possible operations are GET and DELETE fields.
+    # * READ_ONLY.
+    # * READ_WRITE: can edit values of existing fields, but not create or delete fields, nor modify field type
     "ADMIN"|"READ_DELETE"|"READ_ONLY"|"READ_WRITE" summaryPermissions?;
 };
 
@@ -11747,23 +11911,23 @@ public type ShareSightHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -11775,23 +11939,23 @@ public type UpdateRowsHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -11820,23 +11984,23 @@ public type UpdaterequestsGetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -11844,7 +12008,9 @@ public type UpdaterequestsGetHeaders record {
 
 # The metadata of a Folder
 public type FolderMetadata record {
+    # The date and time for when this request was originally created. Read-only
     Timestamp2 createdAt;
+    # The date and time for when the last change was made to this request. Read-only
     Timestamp2 modifiedAt;
     # Folder name
     string name;
@@ -11860,23 +12026,23 @@ public type CommentEditHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -11905,23 +12071,23 @@ public type DeleteFavoritesByTypeHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -11948,23 +12114,23 @@ public type TemplatesListHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;
@@ -11988,23 +12154,23 @@ public type AutomationruleGetHeaders record {
     @http:Header {name: "Authorization"}
     string authorization?;
     # Uses the following metadata to distinguish between human-initiated API requests and third-party service-initiated calls by AI Connectors or ITSM:
-    # 
+    #
     # - Integration source type
     # - Organization name
     # - Integration source name 
-    # 
+    #
     # Format:
-    # 
+    #
     # ```
     # TYPE,OrgName,SourceName
     # ```
-    # 
+    #
     # Examples: 
-    # 
+    #
     # `AI,SampleOrg,My-AI-Connector-v2`
-    # 
+    #
     # `SCRIPT,SampleOrg2,Accounting-updater-script`
-    # 
+    #
     # `APPLICATION,SampleOrg3,SheetUpdater`
     @http:Header {name: "smartsheet-integration-source"}
     string smartsheetIntegrationSource?;

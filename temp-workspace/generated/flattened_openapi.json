@@ -20520,7 +20520,7 @@
                         "type": "object",
                         "properties": {
                             "id": {
-                                "type": "integer",
+                                "type": "number",
                                 "description": "Webhook Id.",
                                 "readOnly": true,
                                 "example": 8444254503626628
@@ -20566,7 +20566,7 @@
                             "scope": {
                                 "type": "string",
                                 "description": "Scope of the subscription. Currently, the only supported value is sheet. Specified when a webhook is created and cannot be changed.",
-                                "enum": ["sheet"]
+                                "example": "sheet"
                             },
                             "sharedSecret": {
                                 "type": "string",
@@ -20594,7 +20594,7 @@
                                 ]
                             },
                             "subscope": {
-                                "$ref": "#/components/schemas/CreateWebhookRequestSubscope"
+                                "$ref": "#/components/schemas/Subscope"
                             }
                         }
                     }

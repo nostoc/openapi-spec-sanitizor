@@ -58,27 +58,6 @@ final readonly & ErrorPattern[] ERROR_PATTERNS = [
         fixStrategy: "REMOVE_CONFLICTING_PROPERTY"
     },
     {
-        patternId: "MISSING_HASH_TOKEN",
-        category: "SYNTAX_ERROR",
-        message: "missing hash token",
-        description: "Record types need proper hash token syntax for field definitions",
-        fixStrategy: "ADD_REQUIRED_FIELDS"
-    },
-    {
-        patternId: "UNDEFINED_SYMBOL",
-        category: "REFERENCE_ERROR",
-        message: "undefined symbol",
-        description: "Reference to undefined property or type",
-        fixStrategy: "FIX_REFERENCE"
-    },
-    {
-        patternId: "INVALID_TYPE",
-        category: "TYPE_ERROR",
-        message: "incompatible types",
-        description: "Type mismatch in property definitions",
-        fixStrategy: "NORMALIZE_TYPE"
-    },
-    {
         patternId: "UNDOCUMENTED_FIELD",
         category: "DOCUMENTATION_WARNING",
         message: "undocumented field",
@@ -93,7 +72,7 @@ final readonly & ErrorPattern[] ERROR_PATTERNS = [
 # + return - Matching ErrorPattern or null if no match found
 public function matchErrorPattern(command_executor:CompilationError compilationError) returns ErrorPattern? {
     foreach ErrorPattern pattern in ERROR_PATTERNS {
-        if (compilationError.message.includes(pattern.message)) {
+        if compilationError.message.includes(pattern.message) {
             log:printInfo(string `Matched error pattern: ${pattern.patternId} for message: ${compilationError.message}`);
             return pattern;
         }
@@ -115,15 +94,6 @@ public function applyFix(ErrorPattern pattern, string targetSymbol, string specF
     match pattern.fixStrategy {
         "REMOVE_CONFLICTING_PROPERTY" => {
             return applyRemoveConflictingPropertyFix(targetSymbol, specFilePath);
-        }
-        "ADD_REQUIRED_FIELDS" => {
-            return applyAddRequiredFieldsFix(targetSymbol, specFilePath);
-        }
-        "FIX_REFERENCE" => {
-            return applyFixReferenceFix(targetSymbol, specFilePath);
-        }
-        "NORMALIZE_TYPE" => {
-            return applyNormalizeTypeFix(targetSymbol, specFilePath);
         }
         "ADD_FIELD_DOCUMENTATION" => {
             return applyAddFieldDocumentationFix(targetSymbol, specFilePath);
@@ -234,12 +204,12 @@ public function applyBatchFixes(command_executor:CompilationError[] errors, stri
 # + return - FixResult with changes made
 function applyRemoveConflictingPropertyFix(string conflictingSchemaName, string specFilePath) returns FixResult|ErrorRegistryError {
     string|error specContent = io:fileReadString(specFilePath);
-    if (specContent is error) {
+    if specContent is error {
         return error ErrorRegistryError("Failed to read spec file", specContent);
     }
 
     json|error specJson = specContent.fromJsonString();
-    if (specJson is error) {
+    if specJson is error {
         return error ErrorRegistryError("Invalid JSON in spec file", specJson);
     }
 
@@ -293,55 +263,6 @@ function applyRemoveConflictingPropertyFix(string conflictingSchemaName, string 
     };
 }
 
-# Add required fields to fix missing hash token errors
-#
-# + targetObject - Name of object/record that needs fields
-# + specFilePath - Path to spec file
-# + return - FixResult with changes made
-function applyAddRequiredFieldsFix(string targetObject, string specFilePath) returns FixResult {
-    // This is a placeholder implementation
-    // In practice, you'd analyze the specific missing field requirements
-    log:printInfo(string `Applied hash token fix for ${targetObject}`);
-
-    return {
-        success: true,
-        changesApplied: 1,
-        fixDescription: string `Added required fields to fix hash token issue in ${targetObject}`,
-        errorMessage: ()
-    };
-}
-
-# Fix undefined symbol references  
-#
-# + symbol - Undefined symbol name
-# + specFilePath - Path to spec file
-# + return - FixResult with changes made
-function applyFixReferenceFix(string symbol, string specFilePath) returns FixResult {
-    log:printInfo(string `Applied reference fix for ${symbol}`);
-
-    return {
-        success: true,
-        changesApplied: 1,
-        fixDescription: string `Fixed undefined reference to ${symbol}`,
-        errorMessage: ()
-    };
-}
-
-# Normalize type definitions
-#
-# + targetType - Type that needs normalization
-# + specFilePath - Path to spec file
-# + return - FixResult with changes made  
-function applyNormalizeTypeFix(string targetType, string specFilePath) returns FixResult {
-    log:printInfo(string `Applied type normalization fix for ${targetType}`);
-
-    return {
-        success: true,
-        changesApplied: 1,
-        fixDescription: string `Normalized type definition for ${targetType}`,
-        errorMessage: ()
-    };
-}
 
 # Add field documentation to fix undocumented field warnings
 #

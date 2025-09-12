@@ -6,6 +6,15 @@ import ballerina/regex;
 
 public type ErrorRegistryError distinct error;
 
+# Error handling strategies
+public enum ErrorHandlingStrategy {
+    PROGRAMMATIC_SPEC_FIX,
+    LLM_SPEC_FIX,
+    LLM_BALLERINA_FIX,
+    USER_PROMPT_REQUIRED,
+    UNSUPPORTED
+}
+
 # Represents a known error pattern with its fix strategy
 public type ErrorPattern record {|
     # Unique identifier for this error pattern
@@ -18,6 +27,8 @@ public type ErrorPattern record {|
     string description;
     # Strategy to use for fixing this error
     string fixStrategy;
+    # Recommended error handling strategy
+    ErrorHandlingStrategy handlingStrategy;
 |};
 
 # Result of applying a single fix
@@ -55,14 +66,16 @@ final readonly & ErrorPattern[] ERROR_PATTERNS = [
         category: "NAMING_CONFLICT",
         message: "redeclared symbol",
         description: "Multiple properties with the same name cause compilation conflicts",
-        fixStrategy: "REMOVE_CONFLICTING_PROPERTY"
+        fixStrategy: "REMOVE_CONFLICTING_PROPERTY",
+        handlingStrategy: PROGRAMMATIC_SPEC_FIX
     },
     {
         patternId: "UNDOCUMENTED_FIELD",
         category: "DOCUMENTATION_WARNING",
         message: "undocumented field",
         description: "Field lacks documentation comments",
-        fixStrategy: "ADD_FIELD_DOCUMENTATION"
+        fixStrategy: "ADD_FIELD_DOCUMENTATION",
+        handlingStrategy: LLM_SPEC_FIX
     }
 ];
 
@@ -80,6 +93,55 @@ public function matchErrorPattern(command_executor:CompilationError compilationE
 
     log:printWarn(string `No pattern matched for error: ${compilationError.message}`);
     return ();
+}
+
+# Classify unknown errors and determine handling strategy
+#
+# + errors - Array of unmatched compilation errors
+# + return - Recommended handling strategy for unknown errors
+public function classifyUnknownErrors(command_executor:CompilationError[] errors) returns ErrorHandlingStrategy {
+    if (errors.length() == 0) {
+        return UNSUPPORTED;
+    }
+
+    # For now, all unknown errors require user prompt
+    # This could be enhanced with more sophisticated classification logic
+    log:printInfo(string `Found ${errors.length()} unknown errors - user prompt required`);
+    return USER_PROMPT_REQUIRED;
+}
+
+# Route errors based on their patterns and handling strategies
+#
+# + errors - Array of all compilation errors
+# + return - Categorized errors by handling strategy
+public function routeErrorsByStrategy(command_executor:CompilationError[] errors) returns map<command_executor:CompilationError[]> {
+    map<command_executor:CompilationError[]> categorizedErrors = {};
+    command_executor:CompilationError[] unknownErrors = [];
+
+    foreach command_executor:CompilationError err in errors {
+        ErrorPattern? pattern = matchErrorPattern(err);
+        if (pattern is ErrorPattern) {
+            string strategy = pattern.handlingStrategy.toString();
+            if (!categorizedErrors.hasKey(strategy)) {
+                categorizedErrors[strategy] = [];
+            }
+            command_executor:CompilationError[]? existing = categorizedErrors[strategy];
+            if (existing is command_executor:CompilationError[]) {
+                existing.push(err);
+            }
+        } else {
+            unknownErrors.push(err);
+        }
+    }
+
+    // Handle unknown errors
+    if (unknownErrors.length() > 0) {
+        ErrorHandlingStrategy unknownStrategy = classifyUnknownErrors(unknownErrors);
+        string strategyKey = unknownStrategy.toString();
+        categorizedErrors[strategyKey] = unknownErrors;
+    }
+
+    return categorizedErrors;
 }
 
 # Apply fix for a specific error pattern
@@ -263,7 +325,6 @@ function applyRemoveConflictingPropertyFix(string conflictingSchemaName, string 
     };
 }
 
-
 # Add field documentation to fix undocumented field warnings
 #
 # + fieldName - Name of the undocumented field
@@ -300,7 +361,7 @@ function applyAddFieldDocumentationFix(string fieldName, string specFilePath) re
 #
 # + errorMessage - The error message to parse
 # + return - Extracted symbol name or empty string
-function extractTargetSymbol(string errorMessage) returns string {
+public function extractTargetSymbol(string errorMessage) returns string {
     // Extract the conflicting property name from error message
     if (errorMessage.includes("'") && errorMessage.includes("'")) {
         int? startQuote = errorMessage.indexOf("'");
@@ -334,7 +395,7 @@ function identifyConflictingSchemaFromSingleError(command_executor:CompilationEr
             return fieldTypeName;
         }
     }
-    
+
     // For other errors, find the record type name at the specific error line
     string recordName = extractRecordNameFromLine(typesContent, err.line);
     if (recordName != "") {
@@ -443,22 +504,22 @@ function extractFieldTypeFromLine(string content, int lineNumber) returns string
     // Parse field declaration line like "    WebhookStats stats?;"
     // Pattern: [indentation] [type] [fieldName] [?] [;]
     string trimmedLine = errorLine.trim();
-    
+
     // Split by whitespace to get tokens
     string[] tokens = regex:split(trimmedLine, "\\s+");
-    
+
     if (tokens.length() >= 2) {
         // First token should be the type, second should be field name with ? and ;
         string fieldType = tokens[0];
         string fieldDeclaration = tokens[1];
-        
+
         // Verify this looks like a field declaration (ends with ?; or ;)
         if (fieldDeclaration.endsWith("?;") || fieldDeclaration.endsWith(";")) {
             log:printInfo(string `Extracted field type: ${fieldType}`);
             return fieldType;
         }
     }
-    
+
     return "";
 }
 
@@ -976,7 +1037,7 @@ function addDescriptionToAlignedSpecField(string fieldName, string description, 
                                 log:printInfo(string `Transformed direct $ref and added description to field '${fieldName}' in schema '${schemaName}': ${description}`);
                             }
                         }
-                        
+
                         // Search in allOf structures for nested properties
                         json allOfArray = schema["allOf"];
                         if (allOfArray is json[]) {

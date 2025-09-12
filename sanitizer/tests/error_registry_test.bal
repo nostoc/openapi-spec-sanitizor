@@ -106,7 +106,8 @@ function testApplyRedeclaredSymbolFix() returns error? {
         category: "NAMING_CONFLICT",
         message: "redeclared symbol 'token'",
         description: "Multiple properties with same name cause conflicts",
-        fixStrategy: "REMOVE_CONFLICTING_PROPERTY"
+        fixStrategy: "REMOVE_CONFLICTING_PROPERTY",
+        handlingStrategy: "PROGRAMMATIC_SPEC_FIX"
     };
 
     // Apply fix (now expects schema name instead of property name)
@@ -128,7 +129,7 @@ function testApplyRedeclaredSymbolFix() returns error? {
 @test:Config {}
 function testApplyMissingHashTokenFix() returns error? {
     string testSpec = string `{
-    "openapi": "3.0.1", 
+    "openapi": "3.0.1",
     "info": {"title": "Test", "version": "1.0"},
     "components": {
         "schemas": {
@@ -152,7 +153,8 @@ function testApplyMissingHashTokenFix() returns error? {
         category: "SYNTAX_ERROR",
         message: "missing hash token",
         description: "Record types need proper field definitions",
-        fixStrategy: "ADD_REQUIRED_FIELDS"
+        fixStrategy: "ADD_REQUIRED_FIELDS",
+        handlingStrategy: "UNSUPPORTED"
     };
 
     error_registry:FixResult result = check error_registry:applyFix(pattern, "TestRecord", specFile);
